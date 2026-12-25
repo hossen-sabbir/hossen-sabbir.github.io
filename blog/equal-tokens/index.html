@@ -16,8 +16,8 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Equal Tokens, Unequal Evidence | Sabbir Hossen</title>
-  <meta name="description" content="We examine how a fixed token budget changes which passages reach a multilingual reader, and how to separate missing evidence from difficulty using it.">
+  <title>Same Token Budget, Different Evidence | Sabbir Hossen</title>
+  <meta name="description" content="A controlled reading experiment across seven languages under fixed input-token budgets.">
   <link rel="icon" type="image/png" href="/assets/title.png"/>
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -81,35 +81,65 @@
 <main class="container story">
 <article>
 <header class="project">
-  <h1>Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual LLMs</h1>
-  <p><strong>Models</strong> &nbsp; Qwen2.5 3B and 7B · Gemma 3 4B and 12B</p>
-  <a href="methodology.svg" aria-label="Open the full methodology diagram"><img src="methodology.svg" width="1080" height="276" alt="Belebele · Truncated prefix · Unrelated replacement · Relevant replacement · Relevant passage alone · Compare answers · Evidence retained · Reading accuracy"></a>
-  <div class="byline"><strong>Md Sabbir Hossen</strong><span>National Institute of Textile Engineering and Research (NITER)</span><time datetime="2026-12-25">December 25, 2026</time></div>
-</header>
+<h1><span aria-hidden="true">🔤</span> Same Token Budget, Different Evidence</h1>
+<h3>Separating Evidence Loss from Evidence Use in Multilingual LLMs</h3>
+<p><strong>A controlled reading experiment across seven languages under fixed input-token budgets.</strong></p>
+<p class="models"><strong>Models:</strong> Qwen2.5-3B-Instruct · Gemma 3 4B IT · Qwen2.5-7B-Instruct · Gemma 3 12B IT</p>
+<div class="tools"><a href="https://www.python.org/"><img height="20" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=white" alt="Python"></a> <a href="https://pytorch.org/"><img height="20" src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&amp;logoColor=white" alt="PyTorch"></a> <a href="https://huggingface.co/docs/transformers/"><img height="20" src="https://img.shields.io/badge/HuggingFace-Transformers-FFD21E" alt="Transformers"></a></div>
+<div class="byline"><strong>Md Sabbir Hossen</strong><span>Bangladesh University</span><time datetime="2026-12">December 2026</time></div>
+<a href="methodology.svg" aria-label="Open the full methodology diagram"><img src="methodology.svg" width="1080" height="276" alt="Belebele · Truncated prefix · Unrelated replacement · Relevant replacement · Relevant passage alone · Compare answers · Evidence retained · Reading accuracy"></a></header>
 <div class="summary"><h2>TL;DR</h2><p>We track which text survives truncation across seven languages. Then we edit the same input slot twice, once with an unrelated passage and once with the relevant passage. A final test removes the surrounding text.</p></div>
 <h2>Why this matters</h2>
 <p>Imagine translating a reading test into seven languages and handing every reader the first 2,048 tokens. The sentence that settles question three might fit on one reader’s page and fall beyond the edge of another’s. What would a wrong answer tell us about either reader?</p>
+<p>A tokenizer breaks text into the units a model reads. One word can occupy one unit or several. Even when two translations carry the same facts, the boundary at token 2,048 can land before a key sentence in one language and after it in another. A score then mixes two things we want to tell apart. Did the evidence arrive? If it arrived, could the model use it?</p>
+<p>Belebele gives us parallel reading questions <a class="cite" href="#ref1">[1]</a>. Earlier long-context work shows that where information appears can affect how well models use it <a class="cite" href="#ref2">[2]</a>. Here we start one step earlier by checking which passages are still in the input.</p>
+
+<div class="lesson"><strong>Try it · Find the departure time</strong><p>A notice says the ferry leaves at 8 am. A later update moves it to 10 am. What time should you report? Change what the reader receives.</p><div class="choices"><button type="button" aria-pressed="true" data-i="0">Prefix</button><button type="button" aria-pressed="false" data-i="1">Placebo</button><button type="button" aria-pressed="false" data-i="2">Repair</button><button type="button" aria-pressed="false" data-i="3">Relevant only</button></div><div aria-live="polite"><div class="scene"><div><span>Ferry · 8 am</span><span>Ticket office</span><span>Parking</span></div><p>The reader sees the old timetable. Without the update, the revised time cannot be recovered from the text.</p></div><div class="scene" hidden><div><span>Ferry · 8 am</span><span>Ticket office</span><span>Café hours</span></div><p>Changing the final passage edits the prompt but gives the reader no new departure time. This is the control.</p></div><div class="scene" hidden><div><span>Ferry · 8 am</span><span>Ticket office</span><mark>Update · 10 am</mark></div><p>The new time is available. The reader still has to resolve the conflict between the original schedule and the update.</p></div><div class="scene" hidden><div><mark>Update · Ferry now leaves at 10 am</mark></div><p>The reader sees the same decisive fact in isolation. The difference between this and repair tests the effect of surrounding context.</p></div></div><small>Illustrative example constructed for this explanation. The study results appear below.</small></div>
 <h2>The setup</h2>
 <p>We selected 431 Belebele question–language pairs where the cutoff excluded the relevant passage. We replaced part of the input with that passage or with unrelated text of similar length in the same position. This second version, the placebo, lets us measure how much simply editing the input helps. We also gave each model the relevant passage alone.</p>
- 
-<h2>Result 1 · What changed when the passage came back?</h2>
+<p>The budget sweep used 120 aligned source questions across English, Bangla, Hindi, Urdu, Nepali, Sinhala and Southern Pashto. For the repair experiment we kept the 2,048-token cap fixed. Each of the 431 selected pairs had lost its entire relevant passage. The same pairs went to all four readers.</p>
+<p>Why compare repair with placebo? Replacing a block changes length, ordering and neighboring words. Matching the edit location and approximately matching length makes the information supplied by the replacement the key difference. The passage-only condition answers a separate question because it also shortens the input.</p>
+
+<p class="source">The measurements below come from our study <a class="cite" href="#ref3">[3]</a>. <a href="https://github.com/sabbir5622r/equal-tokens-unequal-evidence">View the experiments and data preparation steps</a>.</p>
+<h2>Result 1· What changed when the passage came back?</h2>
 <p>Switch from Gemma 12B to Qwen 3B. The size of the gain shrinks, but the ordering survives. Each of the four models did better with the relevant passage restored than with a comparable edit that supplied no evidence.</p>
+<p>For Gemma 12B, start with 33.4% on the truncated prefix. The unrelated edit moves this to 34.3%. The useful replacement reaches 75.9%. If we credited the entire difference from the prefix to the restored evidence, we would also count the effect of editing the prompt. Subtracting the placebo instead gives about 41.6 percentage points using the displayed rounded scores.</p>
+
 <figure><figcaption>Accuracy on 431 matched pairs</figcaption>
  <label hidden>Compare <select><option value="0">Gemma 12B</option><option value="1">Qwen 3B</option><option value="2">Gemma 4B</option><option value="3">Qwen 7B</option><option value="all">Show all</option></select></label>
- <div aria-live="polite"><div class="plot"><strong>Gemma 12B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:33.400%"></span></span><b>33.4%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.300%"></span></span><b>34.3%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:75.900%"></span></span><b>75.9%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:80.700%"></span></span><b>80.7%</b></div></div><div class="plot"><strong>Qwen 3B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:32.700%"></span></span><b>32.7%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.800%"></span></span><b>34.8%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:51.000%"></span></span><b>51.0%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:55.500%"></span></span><b>55.5%</b></div></div><div class="plot"><strong>Gemma 4B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:35.700%"></span></span><b>35.7%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.300%"></span></span><b>34.3%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:55.500%"></span></span><b>55.5%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:66.100%"></span></span><b>66.1%</b></div></div><div class="plot"><strong>Qwen 7B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:32.500%"></span></span><b>32.5%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:33.400%"></span></span><b>33.4%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:56.100%"></span></span><b>56.1%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:61.700%"></span></span><b>61.7%</b></div></div></div></figure>
+ <div aria-live="polite"><div class="plot"><strong>Gemma 12B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:33.400%"></span></span><b>33.4%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.300%"></span></span><b>34.3%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:75.900%"></span></span><b>75.9%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:80.700%"></span></span><b>80.7%</b></div></div><div class="plot"><strong>Qwen 3B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:32.700%"></span></span><b>32.7%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.800%"></span></span><b>34.8%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:51.000%"></span></span><b>51.0%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:55.500%"></span></span><b>55.5%</b></div></div><div class="plot"><strong>Gemma 4B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:35.700%"></span></span><b>35.7%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.300%"></span></span><b>34.3%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:55.500%"></span></span><b>55.5%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:66.100%"></span></span><b>66.1%</b></div></div><div class="plot"><strong>Qwen 7B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:32.500%"></span></span><b>32.5%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:33.400%"></span></span><b>33.4%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:56.100%"></span></span><b>56.1%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:61.700%"></span></span><b>61.7%</b></div></div></div><small>Read the second and third bars together to isolate the repair comparison. All four bars use the same questions. Values are accuracy percentages.</small></figure>
 <h2>Result 2 · What happens when the passage stands alone?</h2>
 <p>Gemma 12B reached 80.7% when we removed the surrounding passages. Gemma 4B gained even more, rising from 55.5% to 66.1%. The passage was present in both versions. This comparison raises a second question about how a reader selects useful information from competing text.</p>
+<p>The largest passage-only gap belongs to Gemma 4B. Its 10.6-point gain exceeds the 4.8-point gain for Gemma 12B. There is a practical distinction here. A system that reliably retrieves the right passage can still lose accuracy by surrounding it with other plausible material.</p>
+
+<figure class="extra"><figcaption>Additional accuracy when surrounding text is removed</figcaption><div class="measure"><span>Qwen 3B</span><span class="track"><span style="width:37.500%"></span></span><b>4.5 pp</b></div><div class="measure"><span>Gemma 4B</span><span class="track"><span style="width:88.333%"></span></span><b>10.6 pp</b></div><div class="measure"><span>Qwen 7B</span><span class="track"><span style="width:46.667%"></span></span><b>5.6 pp</b></div><div class="measure"><span>Gemma 12B</span><span class="track"><span style="width:40.000%"></span></span><b>4.8 pp</b></div><small>Passage-only accuracy minus repaired accuracy, calculated from the displayed scores. Scale runs from 0 to 12 percentage points.</small></figure>
+<h2>Result 3 · Does placement explain the gain?</h2>
+<p>We tested Qwen 7B again using 32 held-out source passages, yielding 224 question–language pairs. This time we placed the target early, in the middle or late. The advantage of restoring the passage held in all three positions. That rules out the narrow explanation that repair worked only because we happened to choose a favorable slot.</p>
+<p>The comparison does not say that position never matters. A reader can benefit from having the passage at every position and still perform better at one position than another.</p>
+
 <h2>What we take from this</h2>
+<p>For a multilingual search assistant, log the retrieved text twice. Save what the search system returned and what reached the model after formatting and truncation. If only the first copy contains the answer, changing the reader will leave the immediate problem unresolved.</p>
+
 <p>If a reader misses a question, check whether the input contained the passage needed to answer it. When it did, compare that answer with a second reading of the passage in isolation. Each comparison tests a different explanation for the error.</p>
 <h2>Limitations</h2>
 <p>We knew which passage to restore. A deployed system has to find it first. These results describe a selected set of missing-evidence cases, so they cannot predict the average gain from a retrieval system.</p>
 <h2>What’s next</h2>
 <p>Can a retriever select the right passage without knowing its identity in advance? A useful test would hold the token budget fixed and compare retrieval against both truncation and the known relevant passage.</p>
 <h2>References</h2>
-<ol><li><a href="/Publication/LLMToken">Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual LLMs</a></li>
-<li><a href="https://github.com/sabbir5622r/equal-tokens-unequal-evidence">Experimental setup, datasets and reproduction instructions</a></li></ol>
+<ol class="bibliography"><li id="ref1">L. Bandarkar et al. <a href="https://aclanthology.org/2024.acl-long.44/">The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants</a>. <em>ACL, 2024</em>.</li><li id="ref2">N. F. Liu et al. <a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle: How Language Models Use Long Contexts</a>. <em>Transactions of the ACL, 2024</em>.</li><li id="ref3">M. S. Hossen et al. <a href="/Publication/LLMToken">Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual LLMs</a>. <em>Research manuscript, 2026</em>.</li></ol>
 <a class="back" href="/blog/">← All research posts</a>
-</article></main><script src="/blog/compare.js"></script>
+</article></main>
+<script src="/blog/compare.js"></script>
+<script>
+const lesson = document.querySelector('.lesson');
+lesson.addEventListener('click', event => {
+ const choice = event.target.closest('button');
+ if (!choice) return;
+ const i = Number(choice.dataset.i);
+ lesson.querySelectorAll('button').forEach((b,j) => b.setAttribute('aria-pressed',String(i === j)));
+ lesson.querySelectorAll('.scene').forEach((s,j) => s.hidden = i !== j);
+});
+</script>
 <footer>
     <div class="container">
         <div class="footer-content">
