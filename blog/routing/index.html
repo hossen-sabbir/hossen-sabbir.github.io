@@ -16,8 +16,8 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Who Pays for Efficient Inference? | Sabbir Hossen</title>
-  <meta name="description" content="We study how a small language model’s confidence can guide requests to a larger model and how the available inference budget is shared across languages.">
+  <title>When Should a Small Language Model Ask a Bigger Model for Help? | Sabbir Hossen</title>
+  <meta name="description" content="A study of how to spend a limited number of large-model calls across tasks and languages.">
   <link rel="icon" type="image/png" href="/assets/title.png"/>
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -81,35 +81,65 @@
 <main class="container story">
 <article>
 <header class="project">
-  <h1>Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages</h1>
-  <p><strong>Models</strong> &nbsp; Qwen3 1.7B and 4B · Gemma 3 1B and 4B · Llama 3.2 1B and 3B</p>
-  <a href="methodology.svg" aria-label="Open the full methodology diagram"><img src="methodology.svg" width="1080" height="276" alt="Small model · Random selection · Global confidence · Per-language quotas · Oracle comparison · Large model · Corrections and errors · Access by language"></a>
-  <div class="byline"><strong>Md Sabbir Hossen</strong><span>National Institute of Textile Engineering and Research (NITER)</span><time datetime="2026-12-25">December 25, 2026</time></div>
-</header>
+<h1><span aria-hidden="true">🔀</span> When Should a Small Language Model Ask a Bigger Model for Help?</h1>
+<h3>Confidence, Corrections and the Cost of Multilingual Inference</h3>
+<p><strong>A study of how to spend a limited number of large-model calls across tasks and languages.</strong></p>
+<p class="models"><strong>Models:</strong> Qwen3 1.7B and 4B · Gemma 3 1B and 4B · Llama 3.2 1B and 3B</p>
+<div class="tools"><a href="https://www.python.org/"><img height="20" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python"></a> <a href="https://pytorch.org/"><img height="20" src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&amp;logoColor=white" alt="PyTorch"></a> <a href="https://huggingface.co/docs/transformers/"><img height="20" src="https://img.shields.io/badge/HuggingFace-Transformers-FFD21E" alt="Transformers"></a></div>
+<div class="byline"><strong>Md Sabbir Hossen</strong><span>Bangladesh University</span><time datetime="2026-10">October 2026</time></div>
+<a href="methodology.svg" aria-label="Open the full methodology diagram"><img src="methodology.svg" width="1080" height="276" alt="Small model · Random selection · Global confidence · Per-language quotas · Oracle comparison · Large model · Corrections and errors · Access by language"></a></header>
 <div class="summary"><h2>TL;DR</h2><p>We compare ways to choose which requests receive a second prediction. Each policy gets the same escalation budget. We evaluate corrections on reading, topic classification and reasoning tasks, then count the requests sent from each language.</p></div>
 <h2>Why this matters</h2>
 <p>You can afford to run a large model on half your questions. Which half would you send? A tempting answer is to pick the questions where a small model is least sure. The expensive call pays off only if the larger model can improve the answer.</p>
+<p>Imagine a help desk where a second opinion costs ten times as much as a first. A hard question may stump both readers. An easy-looking question may contain the one detail that only the stronger reader catches. A useful routing signal has to tell those situations apart.</p>
+<p>Model cascades such as FrugalGPT <a class="cite" href="#ref1">[1]</a> study how to spend calls across systems. RouteLLM <a class="cite" href="#ref2">[2]</a> learns routing decisions from preference data. We asked what can be learned from a cheaper signal already available in a multiple-choice model’s output.</p>
+
+<div class="lesson"><strong>Try it · Spend one extra call</strong><p>Two questions compete for one call. The small model assigns 0.46 and 0.44 to its top two choices on A, and 0.88 and 0.07 on B. Which would you forward?</p><div class="choices"><button type="button" aria-pressed="true" data-i="0">Forward A</button><button type="button" aria-pressed="false" data-i="1">Forward B</button><button type="button" aria-pressed="false" data-i="2">Compare outcomes</button></div><div aria-live="polite"><div class="scene"><div>A · 0.46 − 0.44 = <mark>0.02</mark></div><p>The narrow margin makes A the confidence policy’s choice. Suppose both models miss A. The call bought a second answer but no correction.</p></div><div class="scene" hidden><div>B · 0.88 − 0.07 = <mark>0.81</mark></div><p>Suppose the first answer to B is wrong and the larger model fixes it. This confident mistake is the better use of the budget, but the router cannot see the answer key.</p></div><div class="scene" hidden><div><span>A · wrong → wrong</span><mark>B · wrong → right</mark></div><p>Only B contributes a correction. If the larger model also changes a correct answer to a wrong one elsewhere, that regression cancels one correction in aggregate accuracy.</p></div></div><small>Illustrative example constructed for this explanation. The study results appear below.</small></div>
 <h2>The setup</h2>
 <p>Across four languages and three model families, we collected 42,288 predictions. We asked how well low confidence ranked cases where the smaller model was wrong and the larger one was right. The chart compares mean correction-detection AUC with chance. A score of 1 means perfect ranking. A score of 0.5 means chance-level ranking.</p>
- 
-<h2>Result 1 · Spend the same budget two ways</h2>
+<p>We computed the probability margin between the two highest scoring labels. A small margin means the two leading choices are close. We ranked examples from the smallest margin up, using English, Bangla, Hindi and Urdu. Each escalation went to a larger model from the same family.</p>
+<p>Random selection tells us how much improvement comes from simply buying more large-model calls. An oracle uses the answer key to identify beneficial calls after the fact. The oracle is a diagnostic ceiling, unavailable to the system when it must actually decide.</p>
+
+<p class="source">The measurements below come from our study <a class="cite" href="#ref3">[3]</a>. <a href="https://github.com/sabbir5622r/multilingual-llm-routing">View the experiments and data preparation steps</a>.</p>
+<h2>Result 1· Spend the same budget two ways</h2>
 <p>Sending the least confident half to the larger model beat sending a random half by 2.54 to 5.63 accuracy points on SIB-200. On MMLU-ProX-Lite, the smaller model often sounded sure even when it was wrong. The same routing policy gave no consistent advantage.</p>
+<p>Here is a way to read AUC. Pick one example the larger model can fix and another that does not yield a correction. How often does the router prioritize the fixable example, counting ties as half? On SIB-200 the mean is 0.705. On MMLU-ProX-Lite it is 0.510. The latter leaves little ranking information even if the bigger model is stronger on average.</p>
+
 <figure><figcaption>Correction detection · mean AUC</figcaption>
  <label hidden>Compare <select><option value="0">SIB-200 · Topics</option><option value="1">Belebele · Reading</option><option value="2">MMLU-ProX-Lite · Reasoning</option><option value="all">Show all</option></select></label>
- <div aria-live="polite"><div class="plot"><strong>SIB-200 · Topics</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:70.500%"></span></span><b>0.705</b></div></div><div class="plot"><strong>Belebele · Reading</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:61.200%"></span></span><b>0.612</b></div></div><div class="plot"><strong>MMLU-ProX-Lite · Reasoning</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:51.000%"></span></span><b>0.51</b></div></div></div></figure>
+ <div aria-live="polite"><div class="plot"><strong>SIB-200 · Topics</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:70.500%"></span></span><b>0.705</b></div></div><div class="plot"><strong>Belebele · Reading</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:61.200%"></span></span><b>0.612</b></div></div><div class="plot"><strong>MMLU-ProX-Lite · Reasoning</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:51.000%"></span></span><b>0.51</b></div></div></div><small>The gray-blue reference at 0.5 represents random ranking. AUC measures ordering, while accuracy gain measures the outcome after spending a specific budget.</small></figure>
 <h2>Result 2 · Who gets the larger model?</h2>
 <p>A single confidence threshold produced gaps of up to 30.33 percentage points in escalation rates across languages. Ranking questions within each language and giving each the same escalation quota closed that gap with little change in overall accuracy.</p>
+<p>Suppose one language tends to produce smaller margins even on easy items. Its requests can occupy the front of a shared queue. Ranking separately within each language changes who receives a second opinion without changing the total number of calls. The price is that some useful corrections in one queue may lose their place to less useful ones in another.</p>
+
+<figure class="extra"><figcaption>Correction-detection AUC across tasks</figcaption><div class="measure"><span>Topics</span><span class="track"><span style="width:70.500%"></span></span><b>0.705</b></div><div class="measure"><span>Reading</span><span class="track"><span style="width:61.200%"></span></span><b>0.612</b></div><div class="measure"><span>Reasoning</span><span class="track"><span style="width:51.000%"></span></span><b>0.51</b></div><small>Mean AUC on a 0–1 scale. Compare the three tasks at once. These values are not accuracy percentages.</small></figure>
+<h2>Result 3 · How much time does a skipped call save?</h2>
+<p>At 25% escalation, measured wall time fell by 27.5% to 58.2% and GPU energy by 26.3% to 62.6% relative to running the larger model on every input. These are ranges across tested configurations. They describe a different budget from the 50% accuracy comparison above.</p>
+<p>Why does skipping three quarters of the large calls save less than three quarters of the time? Every example still passes through the small model. An escalated request pays for both predictions. A routing decision takes time too.</p>
+
 <h2>What we take from this</h2>
+<p>For a pilot deployment, hold out a small labeled sample and run both readers on every item. Count wrong-to-right and right-to-wrong changes separately. Subtract the second count from the first, then divide by all requests to estimate the net accuracy gain.</p>
+
 <p>Two checks belong together when choosing a router. First, does a low score identify a question the larger model can fix? Second, which languages receive the extra computation? A single overall accuracy number cannot answer both questions.</p>
 <h2>Limitations</h2>
 <p>Equal quotas equalize the share of requests escalated. They do not guarantee equal accuracy or equal GPU time. Before choosing a threshold, measure both corrections and newly introduced errors on each target task.</p>
 <h2>What’s next</h2>
 <p>Could a router learn to predict the value of an extra model call directly? Evaluating it on a held-out language would test how much that decision depends on language-specific calibration.</p>
 <h2>References</h2>
-<ol><li><a href="https://drive.google.com/file/d/1VeeI-IgDIsP56l9qz72cp2YUZEoQ1Hfu/view?usp=drive_link">Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages</a></li>
-<li><a href="https://github.com/sabbir5622r/multilingual-llm-routing">Experimental setup, datasets and reproduction instructions</a></li></ol>
+<ol class="bibliography"><li id="ref1">L. Chen, M. Zaharia and J. Zou. <a href="https://arxiv.org/abs/2305.05176">FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance</a>. <em>arXiv:2305.05176, 2023</em>.</li><li id="ref2">I. Ong et al. <a href="https://arxiv.org/abs/2406.18665">RouteLLM: Learning to Route LLMs with Preference Data</a>. <em>arXiv:2406.18665, 2024</em>.</li><li id="ref3">M. S. Hossen et al. <a href="https://drive.google.com/file/d/1VeeI-IgDIsP56l9qz72cp2YUZEoQ1Hfu/view?usp=drive_link">Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages</a>. <em>Research manuscript, 2026</em>.</li></ol>
 <a class="back" href="/blog/">← All research posts</a>
-</article></main><script src="/blog/compare.js"></script>
+</article></main>
+<script src="/blog/compare.js"></script>
+<script>
+const lesson = document.querySelector('.lesson');
+lesson.addEventListener('click', event => {
+ const choice = event.target.closest('button');
+ if (!choice) return;
+ const i = Number(choice.dataset.i);
+ lesson.querySelectorAll('button').forEach((b,j) => b.setAttribute('aria-pressed',String(i === j)));
+ lesson.querySelectorAll('.scene').forEach((s,j) => s.hidden = i !== j);
+});
+</script>
 <footer>
     <div class="container">
         <div class="footer-content">
