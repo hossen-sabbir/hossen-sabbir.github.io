@@ -1952,3 +1952,13 @@ footer,
 .experience-list > li:last-child {
     margin-bottom: 0;
 }
+
+/* Section titles only. Leave profile names, timeline entries and paper titles alone. */
+:root { --section-blue: #175da8; }
+:root[data-theme="dark"] { --section-blue: #87bfff; }
+html main.page > h1,
+html main .section-title,
+html main > section:not(.profile) > h1,
+html main.story article h2 {
+    color: var(--section-blue) !important;
+}
