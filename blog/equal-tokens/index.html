@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <!-- Load saved theme before CSS/page renders -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equal Tokens, Unequal Evidence | Sabbir Hossen</title>
+  <meta name="description" content="We examine how a fixed token budget changes which passages reach a multilingual reader, and how to separate missing evidence from difficulty using it.">
+  <link rel="icon" type="image/png" href="/assets/title.png"/>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X146D2DB7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X146D2DB7B');
+  </script>
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="canonical" href="https://www.sabbir-hossen.com/blog/equal-tokens/">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+
+    <!-- Brand -->
+    <a class="brand" href="/">
+      <img src="/assets/header.PNG" alt="Sabbir Hossen" class="brand-photo">
+      <span>Sabbir Hossen</span>
+    </a>
+
+    <!-- Right side -->
+    <div class="header-right">
+<nav>
+  <a href="/" style="font-size: 16px;">Home</a>
+  <a href="/publications/" style="font-size: 16px;">Publications</a>
+  <!--   <a href="/research" style="font-size: 16px;">Research</a> -->
+  <!-- <a href="/background/" style="font-size: 16px;">Background</a> -->
+  <a class="current-page" aria-current="page" href="/blog/" style="font-size: 16px;">Blog</a>
+  <a href="/highlights/" style="font-size: 16px;">Highlights</a>
+  <a href="/contact/" style="font-size: 16px;">Contact</a>
+  <a href="/cv/" style="font-size: 16px;">CV</a>
+</nav>
+
+ <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        onclick="event.stopPropagation(); toggleTheme();"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile Menu -->
+      <button type="button" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+    </div>
+
+  </div>
+</header>
+
+
+
+<main class="container story">
+<article>
+<header class="project">
+  <h1>Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual LLMs</h1>
+  <p><strong>Models</strong> &nbsp; Qwen2.5 3B and 7B · Gemma 3 4B and 12B</p>
+  <a href="methodology.svg" aria-label="Open the full methodology diagram"><img src="methodology.svg" width="1080" height="276" alt="Belebele · Truncated prefix · Unrelated replacement · Relevant replacement · Relevant passage alone · Compare answers · Evidence retained · Reading accuracy"></a>
+  <div class="byline"><strong>Md Sabbir Hossen</strong><span>National Institute of Textile Engineering and Research (NITER)</span><time datetime="2026-12-25">December 25, 2026</time></div>
+</header>
+<div class="summary"><h2>TL;DR</h2><p>We track which text survives truncation across seven languages. Then we edit the same input slot twice, once with an unrelated passage and once with the relevant passage. A final test removes the surrounding text.</p></div>
+<h2>Why this matters</h2>
+<p>Imagine translating a reading test into seven languages and handing every reader the first 2,048 tokens. The sentence that settles question three might fit on one reader’s page and fall beyond the edge of another’s. What would a wrong answer tell us about either reader?</p>
+<h2>The setup</h2>
+<p>We selected 431 Belebele question–language pairs where the cutoff excluded the relevant passage. We replaced part of the input with that passage or with unrelated text of similar length in the same position. This second version, the placebo, lets us measure how much simply editing the input helps. We also gave each model the relevant passage alone.</p>
+ 
+<h2>Result 1 · What changed when the passage came back?</h2>
+<p>Switch from Gemma 12B to Qwen 3B. The size of the gain shrinks, but the ordering survives. Each of the four models did better with the relevant passage restored than with a comparable edit that supplied no evidence.</p>
+<figure><figcaption>Accuracy on 431 matched pairs</figcaption>
+ <label hidden>Compare <select><option value="0">Gemma 12B</option><option value="1">Qwen 3B</option><option value="2">Gemma 4B</option><option value="3">Qwen 7B</option><option value="all">Show all</option></select></label>
+ <div aria-live="polite"><div class="plot"><strong>Gemma 12B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:33.400%"></span></span><b>33.4%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.300%"></span></span><b>34.3%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:75.900%"></span></span><b>75.9%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:80.700%"></span></span><b>80.7%</b></div></div><div class="plot"><strong>Qwen 3B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:32.700%"></span></span><b>32.7%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.800%"></span></span><b>34.8%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:51.000%"></span></span><b>51.0%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:55.500%"></span></span><b>55.5%</b></div></div><div class="plot"><strong>Gemma 4B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:35.700%"></span></span><b>35.7%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.300%"></span></span><b>34.3%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:55.500%"></span></span><b>55.5%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:66.100%"></span></span><b>66.1%</b></div></div><div class="plot"><strong>Qwen 7B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:32.500%"></span></span><b>32.5%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:33.400%"></span></span><b>33.4%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:56.100%"></span></span><b>56.1%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:61.700%"></span></span><b>61.7%</b></div></div></div></figure>
+<h2>Result 2 · What happens when the passage stands alone?</h2>
+<p>Gemma 12B reached 80.7% when we removed the surrounding passages. Gemma 4B gained even more, rising from 55.5% to 66.1%. The passage was present in both versions. This comparison raises a second question about how a reader selects useful information from competing text.</p>
+<h2>What we take from this</h2>
+<p>If a reader misses a question, check whether the input contained the passage needed to answer it. When it did, compare that answer with a second reading of the passage in isolation. Each comparison tests a different explanation for the error.</p>
+<h2>Limitations</h2>
+<p>We knew which passage to restore. A deployed system has to find it first. These results describe a selected set of missing-evidence cases, so they cannot predict the average gain from a retrieval system.</p>
+<h2>What’s next</h2>
+<p>Can a retriever select the right passage without knowing its identity in advance? A useful test would hold the token budget fixed and compare retrieval against both truncation and the known relevant passage.</p>
+<h2>References</h2>
+<ol><li><a href="/Publication/LLMToken">Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual LLMs</a></li>
+<li><a href="https://github.com/sabbir5622r/equal-tokens-unequal-evidence">Experimental setup, datasets and reproduction instructions</a></li></ol>
+<a class="back" href="/blog/">← All research posts</a>
+</article></main><script src="/blog/compare.js"></script>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            
+            <div class="footer-copyright">
+               Copyright &copy; Sabbir Hossen 2026 &middot; 
+            </div>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/#news">News</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/contact/">Contact</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

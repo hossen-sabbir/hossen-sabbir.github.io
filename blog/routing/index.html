@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <!-- Load saved theme before CSS/page renders -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who Pays for Efficient Inference? | Sabbir Hossen</title>
+  <meta name="description" content="We study how a small language model’s confidence can guide requests to a larger model and how the available inference budget is shared across languages.">
+  <link rel="icon" type="image/png" href="/assets/title.png"/>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X146D2DB7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X146D2DB7B');
+  </script>
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="canonical" href="https://www.sabbir-hossen.com/blog/routing/">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+
+    <!-- Brand -->
+    <a class="brand" href="/">
+      <img src="/assets/header.PNG" alt="Sabbir Hossen" class="brand-photo">
+      <span>Sabbir Hossen</span>
+    </a>
+
+    <!-- Right side -->
+    <div class="header-right">
+<nav>
+  <a href="/" style="font-size: 16px;">Home</a>
+  <a href="/publications/" style="font-size: 16px;">Publications</a>
+  <!--   <a href="/research" style="font-size: 16px;">Research</a> -->
+  <!-- <a href="/background/" style="font-size: 16px;">Background</a> -->
+  <a class="current-page" aria-current="page" href="/blog/" style="font-size: 16px;">Blog</a>
+  <a href="/highlights/" style="font-size: 16px;">Highlights</a>
+  <a href="/contact/" style="font-size: 16px;">Contact</a>
+  <a href="/cv/" style="font-size: 16px;">CV</a>
+</nav>
+
+ <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        onclick="event.stopPropagation(); toggleTheme();"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile Menu -->
+      <button type="button" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+    </div>
+
+  </div>
+</header>
+
+
+
+<main class="container story">
+<article>
+<header class="project">
+  <h1>Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages</h1>
+  <p><strong>Models</strong> &nbsp; Qwen3 1.7B and 4B · Gemma 3 1B and 4B · Llama 3.2 1B and 3B</p>
+  <a href="methodology.svg" aria-label="Open the full methodology diagram"><img src="methodology.svg" width="1080" height="276" alt="Small model · Random selection · Global confidence · Per-language quotas · Oracle comparison · Large model · Corrections and errors · Access by language"></a>
+  <div class="byline"><strong>Md Sabbir Hossen</strong><span>National Institute of Textile Engineering and Research (NITER)</span><time datetime="2026-12-25">December 25, 2026</time></div>
+</header>
+<div class="summary"><h2>TL;DR</h2><p>We compare ways to choose which requests receive a second prediction. Each policy gets the same escalation budget. We evaluate corrections on reading, topic classification and reasoning tasks, then count the requests sent from each language.</p></div>
+<h2>Why this matters</h2>
+<p>You can afford to run a large model on half your questions. Which half would you send? A tempting answer is to pick the questions where a small model is least sure. The expensive call pays off only if the larger model can improve the answer.</p>
+<h2>The setup</h2>
+<p>Across four languages and three model families, we collected 42,288 predictions. We asked how well low confidence ranked cases where the smaller model was wrong and the larger one was right. The chart compares mean correction-detection AUC with chance. A score of 1 means perfect ranking. A score of 0.5 means chance-level ranking.</p>
+ 
+<h2>Result 1 · Spend the same budget two ways</h2>
+<p>Sending the least confident half to the larger model beat sending a random half by 2.54 to 5.63 accuracy points on SIB-200. On MMLU-ProX-Lite, the smaller model often sounded sure even when it was wrong. The same routing policy gave no consistent advantage.</p>
+<figure><figcaption>Correction detection · mean AUC</figcaption>
+ <label hidden>Compare <select><option value="0">SIB-200 · Topics</option><option value="1">Belebele · Reading</option><option value="2">MMLU-ProX-Lite · Reasoning</option><option value="all">Show all</option></select></label>
+ <div aria-live="polite"><div class="plot"><strong>SIB-200 · Topics</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:70.500%"></span></span><b>0.705</b></div></div><div class="plot"><strong>Belebele · Reading</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:61.200%"></span></span><b>0.612</b></div></div><div class="plot"><strong>MMLU-ProX-Lite · Reasoning</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:51.000%"></span></span><b>0.51</b></div></div></div></figure>
+<h2>Result 2 · Who gets the larger model?</h2>
+<p>A single confidence threshold produced gaps of up to 30.33 percentage points in escalation rates across languages. Ranking questions within each language and giving each the same escalation quota closed that gap with little change in overall accuracy.</p>
+<h2>What we take from this</h2>
+<p>Two checks belong together when choosing a router. First, does a low score identify a question the larger model can fix? Second, which languages receive the extra computation? A single overall accuracy number cannot answer both questions.</p>
+<h2>Limitations</h2>
+<p>Equal quotas equalize the share of requests escalated. They do not guarantee equal accuracy or equal GPU time. Before choosing a threshold, measure both corrections and newly introduced errors on each target task.</p>
+<h2>What’s next</h2>
+<p>Could a router learn to predict the value of an extra model call directly? Evaluating it on a held-out language would test how much that decision depends on language-specific calibration.</p>
+<h2>References</h2>
+<ol><li><a href="https://drive.google.com/file/d/1VeeI-IgDIsP56l9qz72cp2YUZEoQ1Hfu/view?usp=drive_link">Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages</a></li>
+<li><a href="https://github.com/sabbir5622r/multilingual-llm-routing">Experimental setup, datasets and reproduction instructions</a></li></ol>
+<a class="back" href="/blog/">← All research posts</a>
+</article></main><script src="/blog/compare.js"></script>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            
+            <div class="footer-copyright">
+               Copyright &copy; Sabbir Hossen 2026 &middot; 
+            </div>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/#news">News</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/contact/">Contact</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

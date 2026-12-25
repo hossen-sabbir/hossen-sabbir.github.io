@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <!-- Load saved theme before CSS/page renders -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Much Can We Compress Small LLMs? | Sabbir Hossen</title>
+  <meta name="description" content="We compare three numerical precisions for Bangla language understanding and measure classification quality, memory use and generation speed on a Tesla T4.">
+  <link rel="icon" type="image/png" href="/assets/title.png"/>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X146D2DB7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X146D2DB7B');
+  </script>
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="canonical" href="https://www.sabbir-hossen.com/blog/quantization/">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+
+    <!-- Brand -->
+    <a class="brand" href="/">
+      <img src="/assets/header.PNG" alt="Sabbir Hossen" class="brand-photo">
+      <span>Sabbir Hossen</span>
+    </a>
+
+    <!-- Right side -->
+    <div class="header-right">
+<nav>
+  <a href="/" style="font-size: 16px;">Home</a>
+  <a href="/publications/" style="font-size: 16px;">Publications</a>
+  <!--   <a href="/research" style="font-size: 16px;">Research</a> -->
+  <!-- <a href="/background/" style="font-size: 16px;">Background</a> -->
+  <a class="current-page" aria-current="page" href="/blog/" style="font-size: 16px;">Blog</a>
+  <a href="/highlights/" style="font-size: 16px;">Highlights</a>
+  <a href="/contact/" style="font-size: 16px;">Contact</a>
+  <a href="/cv/" style="font-size: 16px;">CV</a>
+</nav>
+
+ <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        onclick="event.stopPropagation(); toggleTheme();"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile Menu -->
+      <button type="button" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+    </div>
+
+  </div>
+</header>
+
+
+
+<main class="container story">
+<article>
+<header class="project">
+  <h1>How Much Can We Compress Small LLMs? Quantization Trade-offs for Low-Resource Bangla Language Understanding</h1>
+  <p><strong>Models</strong> &nbsp; Qwen2.5 0.5B, 1.5B and 3B · Falcon3 3B</p>
+  <a href="methodology.svg" aria-label="Open the full methodology diagram"><img src="methodology.svg" width="1080" height="276" alt="Bangla tasks · FP16 · Half precision · INT8 · Eight bits · NF4 · Four bits · Profile each run · Macro-F1 by task · Memory and speed"></a>
+  <div class="byline"><strong>Md Sabbir Hossen</strong><span>National Institute of Textile Engineering and Research (NITER)</span><time datetime="2026-12-25">December 25, 2026</time></div>
+</header>
+<div class="summary"><h2>TL;DR</h2><p>We test how model size and numerical precision interact across stance classification, natural language inference and fake news detection. Alongside task scores, we record how much GPU memory each configuration occupies and how quickly it generates tokens.</p></div>
+<h2>Why this matters</h2>
+<p>When a model barely fits on a GPU, compression solves an immediate problem. Once the model fits, a different question matters. How many useful predictions can we get from the same machine?</p>
+<h2>The setup</h2>
+<p>We evaluated three sizes of Qwen2.5 on Bangla stance classification, natural language inference and fake news detection. We compared half precision (FP16), eight-bit integers (INT8) and four-bit NormalFloat (NF4). The chart shows the 3B model. Macro-F1 gives each class equal weight, so strong results on a frequent label cannot hide every failure on a rare one.</p>
+ 
+<h2>Result 1 · The task changes the trade-off</h2>
+<p>On stance classification, INT8 moved Macro-F1 from 0.435 to 0.434. On inference, the same switch took it from 0.728 to 0.700. At four bits, inference fell further to 0.563. Choosing a precision setting using only the stance results would hide that loss.</p>
+<figure><figcaption>Qwen2.5-3B · Macro-F1</figcaption>
+ <label hidden>Compare <select><option value="0">Natural language inference</option><option value="1">Stance classification</option><option value="2">Fake news detection</option><option value="all">Show all</option></select></label>
+ <div aria-live="polite"><div class="plot"><strong>Natural language inference</strong><div class="measure"><span>FP16</span><span class="track"><span style="width:72.800%"></span></span><b>0.728</b></div><div class="measure"><span>INT8</span><span class="track"><span style="width:70.000%"></span></span><b>0.7</b></div><div class="measure"><span>NF4</span><span class="track"><span style="width:56.300%"></span></span><b>0.563</b></div></div><div class="plot"><strong>Stance classification</strong><div class="measure"><span>FP16</span><span class="track"><span style="width:43.500%"></span></span><b>0.435</b></div><div class="measure"><span>INT8</span><span class="track"><span style="width:43.400%"></span></span><b>0.434</b></div><div class="measure"><span>NF4</span><span class="track"><span style="width:39.700%"></span></span><b>0.397</b></div></div><div class="plot"><strong>Fake news detection</strong><div class="measure"><span>FP16</span><span class="track"><span style="width:66.400%"></span></span><b>0.664</b></div><div class="measure"><span>INT8</span><span class="track"><span style="width:63.900%"></span></span><b>0.639</b></div><div class="measure"><span>NF4</span><span class="track"><span style="width:59.200%"></span></span><b>0.592</b></div></div></div></figure>
+<h2>Result 2 · Three measurements for one decision</h2>
+<p>FP16 occupied 5.748 GB and generated 11.91 tokens per second. INT8 fit in 3.164 GB but generated only 4.18 tokens per second. NF4 used 1.872 GB and recovered some speed. With a strict 2 GB limit for the model weights and associated footprint, only NF4 would fit among these three configurations.</p>
+<h2>What we take from this</h2>
+<p>Start with the memory limit of the device. Among the configurations that fit, compare task quality and throughput separately. For a system that serves several tasks, inspect the most sensitive task before settling on a single format.</p>
+<h2>Limitations</h2>
+<p>These speeds describe the tested T4 setup. Different kernels, batch sizes and GPUs can change the ordering. The footprint alone also leaves out the extra memory a deployment may need for active requests.</p>
+<h2>What’s next</h2>
+<p>Would a different batch size change the speed comparison? Measuring time to first token and total latency on the same Bangla inputs would make the trade-off easier to apply to an interactive system.</p>
+<h2>References</h2>
+<ol><li><a href="https://drive.google.com/file/d/1laE3q8E_lUiCLTE2EawLII6p7ZH7VogC/view?usp=drive_link">How Much Can We Compress Small LLMs? Quantization Trade-offs for Low-Resource Bangla Language Understanding</a></li>
+<li><a href="https://github.com/sabbir5622r/bangla-llm-compression">Experimental setup, datasets and reproduction instructions</a></li></ol>
+<a class="back" href="/blog/">← All research posts</a>
+</article></main><script src="/blog/compare.js"></script>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            
+            <div class="footer-copyright">
+               Copyright &copy; Sabbir Hossen 2026 &middot; 
+            </div>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/#news">News</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/contact/">Contact</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

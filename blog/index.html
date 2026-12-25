@@ -87,35 +87,60 @@
 
 
 
-<main class="page publications-page"><h1 style="font-size:1.4rem"><i class="fas fa-pen-nib"></i> Blog</h1><article class="card border-0 publication-card"><div class="card-body"><div class="publication-inner">
- <a class="publication-image" href="/blog/equal-tokens.html" aria-label="Read about Multilingual reading"><div class="preview" aria-hidden="true"><strong>Gemma 12B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:33.400%"></span></span><b>33.4%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.300%"></span></span><b>34.3%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:75.900%"></span></span><b>75.9%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:80.700%"></span></span><b>80.7%</b></div><small>Accuracy on 431 matched pairs</small></div></a>
- <div class="publication-content"><div class="publication-title"><a href="/blog/equal-tokens.html">Did the model ever see the answer?</a></div>
- <div class="publication-authors">Gemma 12B answered 33.4% of questions correctly with a truncated passage pack. Restoring the relevant passage under the same token limit raised accuracy to 75.9%.</div><div class="publication-venue"><em>Multilingual reading</em> &middot; <em>To be submitted</em></div><div class="pub-actions"><a class="pub-btn pub-btn-abstract" href="/blog/equal-tokens.html">Read post</a><a class="pub-btn pub-btn-pdf" href="/Publication/LLMToken">Paper</a><a class="pub-btn pub-btn-code" href="https://github.com/sabbir5622r/equal-tokens-unequal-evidence">Code</a></div></div>
- </div></div></article>
-<div class="publication-separator"></div>
-<article class="card border-0 publication-card"><div class="card-body"><div class="publication-inner">
- <a class="publication-image" href="/blog/translation.html" aria-label="Read about Multilingual evaluation"><div class="preview" aria-hidden="true"><strong>Belebele · Qwen3 4B</strong><div class="measure"><span>Bangla</span><span class="track"><span style="width:72.700%"></span></span><b>72.7%</b></div><div class="measure"><span>Released EN</span><span class="track"><span style="width:87.400%"></span></span><b>87.4%</b></div><div class="measure"><span>NLLB EN</span><span class="track"><span style="width:57.200%"></span></span><b>57.2%</b></div><small>Accuracy by input source</small></div></a>
- <div class="publication-content"><div class="publication-title"><a href="/blog/translation.html">Which English version did the model read?</a></div>
- <div class="publication-authors">On the same 900 reading questions, Qwen3 4B scored 87.4% with the benchmark’s English text and 57.2% with English translated from Bangla. Both runs used English instructions.</div><div class="publication-venue"><em>Multilingual evaluation</em> &middot; <em>To be submitted</em></div><div class="pub-actions"><a class="pub-btn pub-btn-abstract" href="/blog/translation.html">Read post</a><a class="pub-btn pub-btn-pdf" href="/Publication/LLMTranslation">Paper</a><a class="pub-btn pub-btn-code" href="https://github.com/sabbir5622r/multilingual-llm-translation">Code</a></div></div>
- </div></div></article>
-<div class="publication-separator"></div>
-<article class="card border-0 publication-card"><div class="card-body"><div class="publication-inner">
- <a class="publication-image" href="/blog/routing.html" aria-label="Read about Efficient inference"><div class="preview" aria-hidden="true"><strong>SIB-200 · Topics</strong><div class="measure"><span>Chance</span><span class="track"><span style="width:50.000%"></span></span><b>0.5</b></div><div class="measure"><span>Confidence</span><span class="track"><span style="width:70.500%"></span></span><b>0.705</b></div><small>Correction detection · mean AUC</small></div></a>
- <div class="publication-content"><div class="publication-title"><a href="/blog/routing.html">When should a small model ask for help?</a></div>
- <div class="publication-authors">Low confidence helped us find questions a larger model could fix on two tasks. On a third, it performed close to chance. A shared routing rule also sent some languages to the larger model much more often.</div><div class="publication-venue"><em>Efficient inference</em> &middot; <em>arXiv Preprint,</em> 2026</div><div class="pub-actions"><a class="pub-btn pub-btn-abstract" href="/blog/routing.html">Read post</a><a class="pub-btn pub-btn-pdf" href="https://drive.google.com/file/d/1VeeI-IgDIsP56l9qz72cp2YUZEoQ1Hfu/view?usp=drive_link">Paper</a><a class="pub-btn pub-btn-code" href="https://github.com/sabbir5622r/multilingual-llm-routing">Code</a></div></div>
- </div></div></article>
-<div class="publication-separator"></div>
-<article class="card border-0 publication-card"><div class="card-body"><div class="publication-inner">
- <a class="publication-image" href="/blog/quantization.html" aria-label="Read about Bangla language understanding"><div class="preview" aria-hidden="true"><strong>Natural language inference</strong><div class="measure"><span>FP16</span><span class="track"><span style="width:72.800%"></span></span><b>0.728</b></div><div class="measure"><span>INT8</span><span class="track"><span style="width:70.000%"></span></span><b>0.7</b></div><div class="measure"><span>NF4</span><span class="track"><span style="width:56.300%"></span></span><b>0.563</b></div><small>Qwen2.5-3B · Macro-F1</small></div></a>
- <div class="publication-content"><div class="publication-title"><a href="/blog/quantization.html">A smaller model footprint on the same GPU. What happened to speed?</a></div>
- <div class="publication-authors">Four-bit quantization cut Qwen2.5-3B’s memory footprint by 67.4% on a Tesla T4. Generation slowed from 11.91 to 8.92 tokens per second.</div><div class="publication-venue"><em>Bangla language understanding</em> &middot; <em>arXiv Preprint,</em> 2026</div><div class="pub-actions"><a class="pub-btn pub-btn-abstract" href="/blog/quantization.html">Read post</a><a class="pub-btn pub-btn-pdf" href="https://drive.google.com/file/d/1laE3q8E_lUiCLTE2EawLII6p7ZH7VogC/view?usp=drive_link">Paper</a><a class="pub-btn pub-btn-code" href="https://github.com/sabbir5622r/bangla-llm-compression">Code</a></div></div>
- </div></div></article>
-<div class="publication-separator"></div>
-<article class="card border-0 publication-card"><div class="card-body"><div class="publication-inner">
- <a class="publication-image" href="/blog/visual-rules.html" aria-label="Read about Vision-language models"><div class="preview" aria-hidden="true"><strong>Gemma · English</strong><div class="measure"><span>Direct</span><span class="track"><span style="width:1.700%"></span></span><b>1.7%</b></div><div class="measure"><span>Free-form</span><span class="track"><span style="width:52.600%"></span></span><b>52.6%</b></div><div class="measure"><span>Constrained</span><span class="track"><span style="width:53.200%"></span></span><b>53.2%</b></div><small>Photo pairs with all four decisions correct</small></div></a>
- <div class="publication-content"><div class="publication-title"><a href="/blog/visual-rules.html">Can a model follow a rule when the photograph changes?</a></div>
- <div class="publication-authors">Giving Gemma a structured way to apply English rules raised its fully correct score from 1.7% to 53.2%. Qwen did better answering directly in English. Switching the rules to Bangla changed that comparison.</div><div class="publication-venue"><em>Vision-language models</em> &middot; <em>To be submitted</em></div><div class="pub-actions"><a class="pub-btn pub-btn-abstract" href="/blog/visual-rules.html">Read post</a><a class="pub-btn pub-btn-pdf" href="https://drive.google.com/file/d/1SMjEL5cUAF3xgKr-qrHeaRy5qYCH2n5E/view?usp=sharing">Paper</a><a class="pub-btn pub-btn-code" href="https://github.com/sabbir5622r/visual-rule-grounding">Code</a></div></div>
- </div></div></article></main>
+<main class="container page">
+<h1 style="font-size: 1.4rem; margin-bottom: 5px;">
+    <i class="fas fa-pen-nib"></i> Blog
+</h1>
+<div class="timeline-item">
+    <div class="date">2026</div>
+    <div>
+        <h2><strong>Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual LLMs</strong></h2>
+        <p>We examine how a fixed token budget changes which passages reach a multilingual reader, and how to separate missing evidence from difficulty using it.</p>
+        <p><em>Md Sabbir Hossen</em></p>
+        <a class="pub-btn pub-btn-abstract read-more" href="/blog/equal-tokens/" aria-label="Read more about Equal Tokens, Unequal Evidence">Read more</a>
+    </div>
+</div>
+
+<div class="timeline-item">
+    <div class="date">2026</div>
+    <div>
+        <h2><strong>When Does Translation Change What We Measure? Diagnosing Multilingual LLM Evaluation Through Component Interventions</strong></h2>
+        <p>We compare Bangla questions with two English versions and examine how translating the passage, question, premise or hypothesis changes the evaluation.</p>
+        <p><em>Md Sabbir Hossen</em></p>
+        <a class="pub-btn pub-btn-abstract read-more" href="/blog/translation/" aria-label="Read more about When Does Translation Change What We Measure?">Read more</a>
+    </div>
+</div>
+
+<div class="timeline-item">
+    <div class="date">2026</div>
+    <div>
+        <h2><strong>Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages</strong></h2>
+        <p>We study how a small language model’s confidence can guide requests to a larger model and how the available inference budget is shared across languages.</p>
+        <p><em>Md Sabbir Hossen</em></p>
+        <a class="pub-btn pub-btn-abstract read-more" href="/blog/routing/" aria-label="Read more about Who Pays for Efficient Inference?">Read more</a>
+    </div>
+</div>
+
+<div class="timeline-item">
+    <div class="date">2026</div>
+    <div>
+        <h2><strong>How Much Can We Compress Small LLMs? Quantization Trade-offs for Low-Resource Bangla Language Understanding</strong></h2>
+        <p>We compare three numerical precisions for Bangla language understanding and measure classification quality, memory use and generation speed on a Tesla T4.</p>
+        <p><em>Md Sabbir Hossen</em></p>
+        <a class="pub-btn pub-btn-abstract read-more" href="/blog/quantization/" aria-label="Read more about How Much Can We Compress Small LLMs?">Read more</a>
+    </div>
+</div>
+
+<div class="timeline-item">
+    <div class="date">2026</div>
+    <div>
+        <h2><strong>Can Vision-Language Models Apply Written Rules to Visual Evidence?</strong></h2>
+        <p>We ask vision-language models to apply English and Bangla rules to paired photographs, separating visual observation, rule interpretation and execution.</p>
+        <p><em>Md Sabbir Hossen</em></p>
+        <a class="pub-btn pub-btn-abstract read-more" href="/blog/visual-rules/" aria-label="Read more about Can Vision-Language Models Apply Written Rules to Visual Evidence?">Read more</a>
+    </div>
+</div>
+</main>
 <footer>
     <div class="container">
         <div class="footer-content">

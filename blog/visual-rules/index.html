@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <!-- Load saved theme before CSS/page renders -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can Vision-Language Models Apply Written Rules to Visual Evidence? | Sabbir Hossen</title>
+  <meta name="description" content="We ask vision-language models to apply English and Bangla rules to paired photographs, separating visual observation, rule interpretation and execution.">
+  <link rel="icon" type="image/png" href="/assets/title.png"/>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X146D2DB7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X146D2DB7B');
+  </script>
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="canonical" href="https://www.sabbir-hossen.com/blog/visual-rules/">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+
+    <!-- Brand -->
+    <a class="brand" href="/">
+      <img src="/assets/header.PNG" alt="Sabbir Hossen" class="brand-photo">
+      <span>Sabbir Hossen</span>
+    </a>
+
+    <!-- Right side -->
+    <div class="header-right">
+<nav>
+  <a href="/" style="font-size: 16px;">Home</a>
+  <a href="/publications/" style="font-size: 16px;">Publications</a>
+  <!--   <a href="/research" style="font-size: 16px;">Research</a> -->
+  <!-- <a href="/background/" style="font-size: 16px;">Background</a> -->
+  <a class="current-page" aria-current="page" href="/blog/" style="font-size: 16px;">Blog</a>
+  <a href="/highlights/" style="font-size: 16px;">Highlights</a>
+  <a href="/contact/" style="font-size: 16px;">Contact</a>
+  <a href="/cv/" style="font-size: 16px;">CV</a>
+</nav>
+
+ <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        onclick="event.stopPropagation(); toggleTheme();"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile Menu -->
+      <button type="button" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+    </div>
+
+  </div>
+</header>
+
+
+
+<main class="container story">
+<article>
+<header class="project">
+  <h1>Can Vision-Language Models Apply Written Rules to Visual Evidence?</h1>
+  <p><strong>Models</strong> &nbsp; Qwen2.5-VL 3B · Gemma 3 4B · Centurio Aya · SmolVLM2 2.2B</p>
+  <a href="methodology.svg" aria-label="Open the full methodology diagram"><img src="methodology.svg" width="1080" height="276" alt="RORD photo pairs · Direct decision · Free-form execution · Constrained execution · Check four decisions · Per-decision accuracy · All-four accuracy"></a>
+  <div class="byline"><strong>Md Sabbir Hossen</strong><span>National Institute of Textile Engineering and Research (NITER)</span><time datetime="2026-12-25">December 25, 2026</time></div>
+</header>
+<div class="summary"><h2>TL;DR</h2><p>We pair two photographs with two written rules. For each model, we compare direct answers with two ways of executing a rule in code and check whether all four decisions agree with the annotations.</p></div>
+<h2>Why this matters</h2>
+<p>Imagine two cups on a shelf. Does the photograph satisfy “at least two cups”? What about “more than two cups”? Now add a third cup and ask both questions again. Four decisions let us test whether the model follows a boundary as the image changes.</p>
+<h2>The setup</h2>
+<p>In the RORD evaluation, we crossed each of 173 photo pairs with two rules. A pair counted only if all four decisions were correct. We compared direct answers with two ways of using code to execute a model’s extracted observations and rule. One allowed free-form output. The other constrained the rule format.</p>
+ 
+<h2>Result 1 · A rule can run and still be wrong</h2>
+<p>For Qwen on Bangla, the share of rules the program could parse rose from 0.6% to 100% under constraints. Yet only 30.1% of photo pairs passed all four checks. A program can execute a perfectly formatted rule that uses the wrong comparison or the wrong count.</p>
+<figure><figcaption>Photo pairs with all four decisions correct</figcaption>
+ <label hidden>Compare <select><option value="0">Gemma · English</option><option value="1">Gemma · Bangla</option><option value="2">Qwen · English</option><option value="3">Qwen · Bangla</option><option value="4">Centurio Aya · English</option><option value="5">Centurio Aya · Bangla</option><option value="6">SmolVLM2 · English</option><option value="7">SmolVLM2 · Bangla</option><option value="all">Show all</option></select></label>
+ <div aria-live="polite"><div class="plot"><strong>Gemma · English</strong><div class="measure"><span>Direct</span><span class="track"><span style="width:1.700%"></span></span><b>1.7%</b></div><div class="measure"><span>Free-form</span><span class="track"><span style="width:52.600%"></span></span><b>52.6%</b></div><div class="measure"><span>Constrained</span><span class="track"><span style="width:53.200%"></span></span><b>53.2%</b></div></div><div class="plot"><strong>Gemma · Bangla</strong><div class="measure"><span>Direct</span><span class="track"><span style="width:2.300%"></span></span><b>2.3%</b></div><div class="measure"><span>Free-form</span><span class="track"><span style="width:35.300%"></span></span><b>35.3%</b></div><div class="measure"><span>Constrained</span><span class="track"><span style="width:35.300%"></span></span><b>35.3%</b></div></div><div class="plot"><strong>Qwen · English</strong><div class="measure"><span>Direct</span><span class="track"><span style="width:45.100%"></span></span><b>45.1%</b></div><div class="measure"><span>Free-form</span><span class="track"><span style="width:29.500%"></span></span><b>29.5%</b></div><div class="measure"><span>Constrained</span><span class="track"><span style="width:29.500%"></span></span><b>29.5%</b></div></div><div class="plot"><strong>Qwen · Bangla</strong><div class="measure"><span>Direct</span><span class="track"><span style="width:17.900%"></span></span><b>17.9%</b></div><div class="measure"><span>Free-form</span><span class="track"><span style="width:0.000%"></span></span><b>0.0%</b></div><div class="measure"><span>Constrained</span><span class="track"><span style="width:30.100%"></span></span><b>30.1%</b></div></div><div class="plot"><strong>Centurio Aya · English</strong><div class="measure"><span>Direct</span><span class="track"><span style="width:10.400%"></span></span><b>10.4%</b></div><div class="measure"><span>Free-form</span><span class="track"><span style="width:45.100%"></span></span><b>45.1%</b></div><div class="measure"><span>Constrained</span><span class="track"><span style="width:45.100%"></span></span><b>45.1%</b></div></div><div class="plot"><strong>Centurio Aya · Bangla</strong><div class="measure"><span>Direct</span><span class="track"><span style="width:1.700%"></span></span><b>1.7%</b></div><div class="measure"><span>Free-form</span><span class="track"><span style="width:10.400%"></span></span><b>10.4%</b></div><div class="measure"><span>Constrained</span><span class="track"><span style="width:10.400%"></span></span><b>10.4%</b></div></div><div class="plot"><strong>SmolVLM2 · English</strong><div class="measure"><span>Direct</span><span class="track"><span style="width:0.000%"></span></span><b>0.0%</b></div><div class="measure"><span>Free-form</span><span class="track"><span style="width:0.000%"></span></span><b>0.0%</b></div><div class="measure"><span>Constrained</span><span class="track"><span style="width:0.000%"></span></span><b>0.0%</b></div></div><div class="plot"><strong>SmolVLM2 · Bangla</strong><div class="measure"><span>Direct</span><span class="track"><span style="width:0.000%"></span></span><b>0.0%</b></div><div class="measure"><span>Free-form</span><span class="track"><span style="width:0.000%"></span></span><b>0.0%</b></div><div class="measure"><span>Constrained</span><span class="track"><span style="width:0.000%"></span></span><b>0.0%</b></div></div></div></figure>
+<h2>Result 2 · When the extra steps hurt</h2>
+<p>Select Qwen in English. Direct answers reached 45.1%, ahead of both execution methods at 29.5%. For Gemma in English, even free-form execution reached 52.6%. The result depends on which part of the task a model already handles well.</p>
+<h2>What we take from this</h2>
+<p>When a decision fails, inspect the observations and the parsed rule separately. A correct count paired with the wrong comparison operator requires a different fix from an incorrect count paired with the right operator.</p>
+<h2>Limitations</h2>
+<p>The cup example illustrates the scoring rule. The chart reports the RORD experiment. A zero here means no complete set of four correct decisions, even if many individual answers were correct.</p>
+<h2>What’s next</h2>
+<p>What happens if we supply a verified count while keeping the model’s interpretation of the rule? Reversing that intervention would help isolate the cost of visual errors and rule errors.</p>
+<h2>References</h2>
+<ol><li><a href="https://drive.google.com/file/d/1SMjEL5cUAF3xgKr-qrHeaRy5qYCH2n5E/view?usp=sharing">Can Vision-Language Models Apply Written Rules to Visual Evidence?</a></li>
+<li><a href="https://github.com/sabbir5622r/visual-rule-grounding">Experimental setup, datasets and reproduction instructions</a></li></ol>
+<a class="back" href="/blog/">← All research posts</a>
+</article></main><script src="/blog/compare.js"></script>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            
+            <div class="footer-copyright">
+               Copyright &copy; Sabbir Hossen 2026 &middot; 
+            </div>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/#news">News</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/contact/">Contact</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
