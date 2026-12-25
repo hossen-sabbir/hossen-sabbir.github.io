@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <!-- Load saved theme before CSS/page renders -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Did the model ever see the answer? | Sabbir Hossen</title>
+  <meta name="description" content="Gemma 12B answered 33.4% of questions correctly with a truncated passage pack. Restoring the relevant passage under the same token limit raised accuracy to 75.9%.">
+  <link rel="icon" type="image/png" href="/assets/title.png"/>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X146D2DB7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X146D2DB7B');
+  </script>
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+
+    <!-- Brand -->
+    <a class="brand" href="/">
+      <img src="/assets/header.PNG" alt="Sabbir Hossen" class="brand-photo">
+      <span>Sabbir Hossen</span>
+    </a>
+
+    <!-- Right side -->
+    <div class="header-right">
+<nav>
+  <a href="/" style="font-size: 16px;">Home</a>
+  <a href="/publications/" style="font-size: 16px;">Publications</a>
+  <!--   <a href="/research" style="font-size: 16px;">Research</a> -->
+  <!-- <a href="/background/" style="font-size: 16px;">Background</a> -->
+  <a class="current-page" aria-current="page" href="/blog/" style="font-size: 16px;">Blog</a>
+  <a href="/highlights/" style="font-size: 16px;">Highlights</a>
+  <a href="/contact/" style="font-size: 16px;">Contact</a>
+  <a href="/cv/" style="font-size: 16px;">CV</a>
+</nav>
+
+ <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        onclick="event.stopPropagation(); toggleTheme();"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile Menu -->
+      <button type="button" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+    </div>
+
+  </div>
+</header>
+
+
+
+<main class="container story"><article>
+ <a class="back" href="/blog/">← Blog</a> &nbsp; / &nbsp; Multilingual reading
+ <h1>Did the model ever see the answer?</h1>
+ <div class="byline">Md Sabbir Hossen &nbsp; · &nbsp; December 2026</div>
+ <p class="lead">Gemma 12B answered 33.4% of questions correctly with a truncated passage pack. Restoring the relevant passage under the same token limit raised accuracy to 75.9%.</p>
+ <p>Imagine translating a reading test into seven languages and handing every reader the first 2,048 tokens. The sentence that settles question three might fit on one reader’s page and fall beyond the edge of another’s. What would a wrong answer tell us about either reader?</p>
+ <h2>How we tested it</h2><p>We selected 431 Belebele question–language pairs where the cutoff excluded the relevant passage. We replaced part of the input with that passage or with unrelated text of similar length in the same position. This second version, the placebo, lets us measure how much simply editing the input helps. We also gave each model the relevant passage alone.</p>
+ <figure><figcaption>Accuracy on 431 matched pairs</figcaption>
+ <label hidden>Compare <select><option value="0">Gemma 12B</option><option value="1">Qwen 3B</option><option value="2">Gemma 4B</option><option value="3">Qwen 7B</option><option value="all">Show all</option></select></label>
+ <div aria-live="polite"><div class="plot"><strong>Gemma 12B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:33.400%"></span></span><b>33.4%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.300%"></span></span><b>34.3%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:75.900%"></span></span><b>75.9%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:80.700%"></span></span><b>80.7%</b></div></div><div class="plot"><strong>Qwen 3B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:32.700%"></span></span><b>32.7%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.800%"></span></span><b>34.8%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:51.000%"></span></span><b>51.0%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:55.500%"></span></span><b>55.5%</b></div></div><div class="plot"><strong>Gemma 4B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:35.700%"></span></span><b>35.7%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:34.300%"></span></span><b>34.3%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:55.500%"></span></span><b>55.5%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:66.100%"></span></span><b>66.1%</b></div></div><div class="plot"><strong>Qwen 7B</strong><div class="measure"><span>Prefix</span><span class="track"><span style="width:32.500%"></span></span><b>32.5%</b></div><div class="measure"><span>Placebo</span><span class="track"><span style="width:33.400%"></span></span><b>33.4%</b></div><div class="measure"><span>Restored</span><span class="track"><span style="width:56.100%"></span></span><b>56.1%</b></div><div class="measure"><span>Passage only</span><span class="track"><span style="width:61.700%"></span></span><b>61.7%</b></div></div></div></figure>
+ <h2>What changed when the passage came back?</h2><p>Switch from Gemma 12B to Qwen 3B. The size of the gain shrinks, but the ordering survives. Each of the four models did better with the relevant passage restored than with a comparable edit that supplied no evidence.</p><h2>Why stop at 75.9%?</h2><p>Gemma 12B reached 80.7% when we removed the surrounding passages. Gemma 4B gained even more, rising from 55.5% to 66.1%. The passage was present in both versions. This comparison raises a second question about how a reader selects useful information from competing text.</p>
+ <h2>Where the result stops</h2><p>We knew which passage to restore. A deployed system has to find it first. These results describe a selected set of missing-evidence cases, so they cannot predict the average gain from a retrieval system.</p>
+ <aside><h2>Behind this post</h2><strong>Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual LLMs</strong><p><strong>Sabbir Hossen</strong> et al.<br><em>To be submitted</em></p><div class="pub-actions"><a class="pub-btn pub-btn-pdf" href="/Publication/LLMToken">Paper</a><a class="pub-btn pub-btn-code" href="https://github.com/sabbir5622r/equal-tokens-unequal-evidence">Code</a></div></aside>
+ <a href="/blog/">← All research posts</a>
+ </article></main><script src="/blog/compare.js"></script>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            
+            <div class="footer-copyright">
+               Copyright &copy; Sabbir Hossen 2026 &middot; 
+            </div>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/#news">News</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/contact/">Contact</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
