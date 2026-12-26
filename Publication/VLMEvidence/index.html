@@ -17,7 +17,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Equal Tokens, Unequal Evidence | Sabbir Hossen</title>
+  <title>Can Vision-Language Models Apply Written Rules to Visual Evidence? | Sabbir Hossen</title>
   <link rel="icon" type="image/png" href="/assets/title.png"/>
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -136,68 +136,67 @@
 
 <main class="container page paper">
 <div class="mast">
-<h1>Equal Tokens, Unequal Evidence<span>Separating Evidence Loss from Evidence Use in Multilingual Reading Comprehension</span></h1>
+<h1>Can Vision-Language Models<span>Apply Written Rules to Visual Evidence?</span></h1>
 <div class="by">Md. Sabbir Hossen et al.</div>
 <div class="uni">Bangladesh University</div>
 <div class="links">
-<a href="https://drive.google.com/file/d/1NcahrGeF4AjUWVfu7A9Lqz-jziHCbbTf/view?usp=sharing" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>View PDF</a>
-<a href="https://github.com/sabbir5622r/equal-tokens-unequal-evidence" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
+<a href="https://drive.google.com/file/d/1SMjEL5cUAF3xgKr-qrHeaRy5qYCH2n5E/view?usp=sharing" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>View PDF</a>
+<a href="https://github.com/sabbir5622r/visual-rule-grounding" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
 </div>
-<figure hidden>
-<a class="zoom" href="intro.png" aria-label="Enlarge evidence retention and repair"><img class="diagram" src="intro.png" alt="A shared token budget can retain or exclude the passage needed to answer a question."></a>
-<figcaption><strong>Evidence retention and repair.</strong> Only prompts that lose part or all of the relevant passage are eligible for repair.</figcaption>
+<figure class="intro" hidden>
+<a class="zoom" href="intro.png" aria-label="Enlarge One scene, four decisions"><img class="diagram" src="intro.png" alt="One scene, four decisions. Changing one object count and one comparison in the rule creates four image–rule combinations. A pair earns credit only when all four answers are correct."></a>
+<figcaption><strong>One scene, four decisions.</strong> Changing one object count and one comparison in the rule creates four image–rule combinations. A pair earns credit only when all four answers are correct.</figcaption>
 </figure>
 </div>
 <dialog id="workflow" style="width:96vw;padding:10px;border:0;border-radius:14px;background:white"><form method="dialog" style="text-align:right;margin:0"><button>Close</button></form><div style="overflow:auto"><img alt="Enlarged experimental workflow" style="display:block;width:100%;min-width:1000px"></div></dialog>
 <div class="stats">
-<div><b>7 languages</b>Aligned Belebele questions</div>
-<div><b>4 models</b>Qwen2.5 and Gemma 3</div>
-<div><b>4 budgets</b>512 to 4,096 input tokens</div>
-<div><b>431 pairs</b>Matched repair experiment</div>
+<div><b>4 models</b>Four vision-language families</div>
+<div><b>173 pairs</b>Matched RORD photographs</div>
+<div><b>2 languages</b>English and Bangla rules</div>
+<div><b>3 methods</b>Direct and two execution methods</div>
 </div>
 <h2>Abstract</h2>
-<p>
-A shared token budget can exclude the passage needed to answer a question in one language while retaining it in another. Even when the passage survives, surrounding text can make it harder to use. Comparing accuracy on examples that retain or lose the passage confounds evidence availability with differences in language and question difficulty. We track which passages survive prefix truncation in seven languages using aligned Belebele examples. We then test how much accuracy can be recovered without increasing the budget. For each eligible truncated prompt, we insert either the original passage or a length-matched distractor at the same location under a 2,048-token cap. The question, options, and surrounding passage fragments remain fixed. On the same 431 question-language pairs, all four Qwen and Gemma configurations benefit from restoring the passage, with accuracy gains of 16.2--41.5 percentage points over the distractor control. Presenting the passage alone yields a further 4.4--10.7 points. On held-out sources, Qwen 7B benefits from restoration at all three tested positions. In MLQA and TyDi QA, answer-centered windows yield the largest gains when the prefix excludes the annotated span. These comparisons show why multilingual evaluation should measure both which passages reach a model and how accurately it answers when they do.</p>
+<p>A model can answer correctly about one photograph and still miss a change in the scene or the rule. We test whether four vision-language models can follow both changes across matched photographs and written rules. We compare direct answers with two ways of turning a rule into an executable expression, then trace failures back to object counts or rule interpretation.</p>
 <h2>Method</h2>
 <figure class="method-figure" hidden>
-<a class="zoom" href="method.png" aria-label="Enlarge experimental workflow"><img class="diagram" src="method.png" alt="Seven aligned languages, four input budgets, and a matched comparison of original and distractor passages across Qwen and Gemma models."></a>
-<figcaption><strong>Experimental workflow.</strong> We track which passages fit, restore missing evidence under the same token limit, and compare how often each model answers correctly. Select the figure to enlarge it.</figcaption>
+<a class="zoom" href="method.png" aria-label="Enlarge Separating counting from rule interpretation"><img class="diagram" src="method.png" alt="Separating counting from rule interpretation. Both execution methods use the same predicted counts. Replacing counts or rules with verified values reveals which errors change the final decisions."></a>
+<figcaption><strong>Separating counting from rule interpretation.</strong> Both execution methods use the same predicted counts. Replacing counts or rules with verified values reveals which errors change the final decisions.</figcaption>
 </figure>
 <ol>
-<li><strong>Track what survives.</strong> We place one relevant passage among 24 distractors in the same order across languages. For 834 question–language pairs, we keep the beginning of each prompt up to the token limit and record whether the relevant passage is complete, partial, or absent. We run this budget sweep with Qwen2.5-3B.</li>
-<li><strong>Change the evidence in one place.</strong> In all 431 eligible examples at 2,048 tokens, the prefix excludes the relevant passage entirely. We insert either the original passage (repair) or an unrelated passage (placebo) in the same position. We keep the question, answer choices, and surrounding text fixed. The two prompts differ in length by at most 64 tokens.</li>
-<li><strong>Test evidence use.</strong> We compare the repaired prompt with the relevant passage alone. This measures how much accuracy still changes when we remove the surrounding text. Separate experiments examine retrieval, passage position, and natural contexts from MLQA and TyDi QA.</li>
+<li><strong>Pair photographs and rules.</strong> We cross each original and edited photograph with both versions of a rule. We repeat the four decisions in English and Bangla.</li>
+<li><strong>Compare three ways to answer.</strong> The model either gives a direct yes or no, writes a rule freely, or writes it under a grammar that restricts the allowed output. We run both generated rules on the same predicted counts.</li>
+<li><strong>Score the whole pair.</strong> We measure how often all four decisions are correct. We then rerun the calculation with verified counts, verified rules, or both to isolate sources of error.</li>
 </ol>
 <h2>Results</h2>
-<h3>How often does the whole passage fit?</h3>
-<p>At 2,048 tokens, 55% of the English prompts retained the complete passage. None did in the other six languages. Doubling the budget brought English to 100%, but four languages still had no complete passages.</p>
-<figure>
-<div class="chart">
-<div class="switch" role="group" aria-label="Input token budget"></div>
-<div id="budget-image"></div>
-</div>
-<figcaption><strong id="budget-label" aria-live="polite"></strong> Complete passage retention by language for Qwen2.5-3B. Select a token budget to compare. Zero means no passage survived in full, although part of it may have remained.</figcaption>
+<h3>When does constraining the rule help?</h3>
+<p>For Bangla rules, Qwen2.5-VL rarely produced a usable rule in free-form generation. Its all-four accuracy rose from 0.0% to 30.1% with grammar constraints. Gemma 3 reached 35.3% with either execution method once decoding allowed its end-of-turn token.</p>
+<figure class="result" hidden>
+<a class="zoom" href="result.png" aria-label="Enlarge Changes relative to direct answering"><img class="diagram" src="result.png" alt="Changes relative to direct answering. Points show changes in all-four accuracy on RORD in percentage points. The intervals reflect uncertainty across capture environments at the 95% confidence level."></a>
+<figcaption><strong>Changes relative to direct answering.</strong> Points show changes in all-four accuracy on RORD in percentage points. The intervals reflect uncertainty across capture environments at the 95% confidence level.</figcaption>
 </figure>
-<h3>How much does restoring the passage help?</h3>
-<p>Gemma 3 12B answered 34.3% correctly with a distractor and 75.9% after repair. Removing the remaining distractors raised accuracy to 80.7%. The other three models show the same ordering.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Matched repair results, scroll horizontally for all columns">
-<table aria-label="Accuracy and repair gain at 2,048 tokens">
-<thead><tr><th scope="col">Model</th><th>Prefix</th><th>Placebo</th><th>Repaired</th><th>Relevant only</th><th>Gain (pp) [95% CI]</th></tr></thead>
+<h3>How often are all four decisions correct?</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="How often are all four decisions correct?">
+<table aria-label="How often are all four decisions correct?">
+<thead><tr><th scope="col">Model</th><th scope="col">Rule language</th><th scope="col">Direct</th><th scope="col">Free-form</th><th scope="col">Constrained</th></tr></thead>
 <tbody>
-<tr><th scope="row">Qwen2.5 3B</th><td>32.7%</td><td>34.8%</td><td>51.0%</td><td>55.5%</td><td>+16.2 [9.3, 22.7]</td></tr>
-<tr><th scope="row">Gemma 3 4B</th><td>35.7%</td><td>34.3%</td><td>55.5%</td><td>66.1%</td><td>+21.1 [12.7, 28.7]</td></tr>
-<tr><th scope="row">Qwen2.5 7B</th><td>32.5%</td><td>33.4%</td><td>56.1%</td><td>61.7%</td><td>+22.7 [16.4, 28.8]</td></tr>
-<tr><th scope="row">Gemma 3 12B</th><td>33.4%</td><td>34.3%</td><td>75.9%</td><td>80.7%</td><td>+41.5 [33.7, 49.0]</td></tr>
+<tr><th scope="row">SmolVLM2 2.2B</th><td>English</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><th scope="row">SmolVLM2 2.2B</th><td>Bangla</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><th scope="row">Qwen2.5-VL 3B</th><td>English</td><td>45.1%</td><td>29.5%</td><td>29.5%</td></tr>
+<tr><th scope="row">Qwen2.5-VL 3B</th><td>Bangla</td><td>17.9%</td><td>0.0%</td><td>30.1%</td></tr>
+<tr><th scope="row">Gemma 3 4B</th><td>English</td><td>1.7%</td><td>52.6%</td><td>53.2%</td></tr>
+<tr><th scope="row">Gemma 3 4B</th><td>Bangla</td><td>2.3%</td><td>35.3%</td><td>35.3%</td></tr>
+<tr><th scope="row">Centurio Aya 8B</th><td>English</td><td>10.4%</td><td>45.1%</td><td>45.1%</td></tr>
+<tr><th scope="row">Centurio Aya 8B</th><td>Bangla</td><td>1.7%</td><td>10.4%</td><td>10.4%</td></tr>
 </tbody></table>
 </div>
-<p class="note">Accuracy on 431 question–language pairs from 114 source clusters. Gain is repaired minus placebo accuracy in percentage points, calculated before rounding. Brackets show 95% confidence intervals from a source-cluster bootstrap.</p>
-<p>At the same token limit, a model may see the entire passage in one language and miss the answer in another. Even after we restored the passage, all four models answered more questions correctly when we removed the surrounding text. Reporting passage retention alongside accuracy helps readers distinguish how often the evidence reached the model from how well the model used it.</p>
+<div class="note">Each method makes 692 decisions across 173 RORD pairs for each model and language. Percentages report the share of pairs with four correct decisions.</div>
+<p>SmolVLM2 answered about half of the individual English decisions correctly when asked directly, yet it never got a complete pair right. The stricter score reveals failures that individual answers can hide. For Qwen2.5-VL, direct answering worked best in English while constrained execution worked best in Bangla.</p>
 <h2>BibTeX</h2>
-<div class="cite"><button class="copy" aria-live="polite">Copy</button><pre id="bib">@misc{hossen2026tokens,
-  title = {Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual Reading Comprehension},
+<div class="cite"><button class="copy" aria-live="polite">Copy</button><pre id="bib">@misc{hossen2026vlmevidence,
+  title = {Can Vision-Language Models Apply Written Rules to Visual Evidence?},
   author = {Hossen, Md. Sabbir and others},
   year = {2026},
-  url = {https://www.sabbir-hossen.com/Publication/LLMToken}
+  url = {https://www.sabbir-hossen.com/Publication/VLMEvidence}
 }</pre></div>
 </main>
 <script>
@@ -235,45 +234,6 @@ document.querySelectorAll('figure .zoom').forEach(link=>{
   img.addEventListener('load',reveal);
   reveal();
 });
-const budgets=new Map([
-  [512,'No language retained a complete passage.'],
-  [1024,'No language retained a complete passage.'],
-  [2048,'English 55%. All other languages 0%.'],
-  [4096,'English 100%, Urdu 19.2%, Southern Pashto 40.8%. All other languages 0%.']
-]);
-const controls=q('.chart .switch'),box=q('#budget-image');
-const charts=[];
-function show(budget){
-  for(const {n,button,link} of charts){
-    const active=n===budget;
-    button.setAttribute('aria-pressed',String(active));
-    link.style.visibility=active?'visible':'hidden';
-    if(active)q('#budget-label').textContent=button.textContent+' tokens.';
-  }
-}
-for(const [n,summary] of budgets){
-  const button=document.createElement('button');
-  button.type='button';
-  button.textContent=n.toLocaleString('en-US');
-  button.setAttribute('aria-label',button.textContent+' tokens');
-  button.setAttribute('aria-controls','budget-image');
-  button.onclick=()=>show(n);
-  controls.append(button);
-
-  // Load all four PNGs in a single grid cell so switching preserves the chart height.
-  const link=document.createElement('a'),image=new Image(2400,1200);
-  link.className='zoom';
-  link.href=n+'.png';
-  image.className='diagram';
-  image.alt='Complete passage retention at '+button.textContent+' tokens. '+summary;
-  image.fetchPriority=n===2048?'high':'auto';
-  image.src=link.href;
-  link.append(image);
-  enableZoom(link);
-  box.append(link);
-  charts.push({n,button,link});
-}
-show(2048);
 q('.copy').onclick=async function(){
 try{await navigator.clipboard.writeText(q('#bib').textContent);this.textContent='Copied'}
 catch{const range=document.createRange();range.selectNodeContents(q('#bib'));const s=getSelection();s.removeAllRanges();s.addRange(range);this.textContent='Selected'}
@@ -304,3 +264,4 @@ setTimeout(()=>this.textContent='Copy',2000)
 <script src="/assets/js/main.js"></script>
 </body>
 </html>
+
