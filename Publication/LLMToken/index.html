@@ -60,13 +60,21 @@
 .paper li{padding-left:5px;margin-bottom:12px}
 .paper li::marker{font-weight:bold;color:var(--blue)}
 .paper .chart{background:var(--soft);padding:20px;border-radius:12px;font-size:15px}
-.paper .row{display:grid;grid-template-columns:100px 1fr 54px;align-items:center;gap:12px;margin:9px 0;font-variant-numeric:tabular-nums}
-.paper .row span{background:var(--edge);border-radius:4px;overflow:hidden}
-.paper .row i{display:block;height:16px;background:var(--blue)}
-.paper .row b{text-align:right}
-.paper .switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.paper .switch button,.paper .copy{font-size:14px;padding:8px 13px;background:transparent;color:inherit;border:1px solid var(--edge)}
-.paper button[aria-pressed=true],.paper .copy:hover{background:#1266ae;border-color:#1266ae;color:white}
+.paper .switch{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.paper .switch button{justify-content:center;gap:7px;font-size:14px;padding:8px 13px;color:var(--blue);background:white;border-color:#86b6e1;box-shadow:0 2px 3px #0a44761c;transition:background-color .15s,box-shadow .15s}
+[data-theme=dark] .paper .switch button{background:#22384e;border-color:#5688b6}
+.paper .switch button::before{content:"";width:12px;height:12px;box-sizing:border-box;border:1.5px solid currentColor;border-radius:50%}
+.paper .switch button:hover{border-color:var(--blue);box-shadow:0 0 0 2px #419eff38}
+.paper .switch button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.paper .chart .switch button[aria-pressed=true]{background:linear-gradient(135deg,#1673c6,#084c99);border-color:#09589f;color:white;box-shadow:0 3px 7px #125fa63d}
+.paper .switch button[aria-pressed=true]::before{background:radial-gradient(circle,white 42%,transparent 45%)}
+.paper #budget-image{display:grid}
+.paper #budget-image>*{grid-area:1/1;min-width:0}
+.paper #budget-image img{height:auto}
+@media(max-width:520px){.paper .switch{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.paper .chart .switch button{padding:10px 0;gap:4px}}
+@media(max-width:360px){.paper .switch{grid-template-columns:repeat(2,1fr)}}
+.paper .copy{font-size:14px;padding:8px 13px;background:transparent;color:inherit;border:1px solid var(--edge)}
+.paper .copy:hover{background:#1266ae;border-color:#1266ae;color:white}
 .paper .scroll{overflow:auto;border:1px solid var(--edge);border-radius:10px}
 .paper table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .paper th,.paper td{text-align:right;padding:12px;border-bottom:1px solid var(--edge)}
@@ -77,7 +85,7 @@
 .paper .cite{padding:18px;border-radius:10px;display:flow-root}
 .paper pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace;color:inherit}
 .paper .copy{float:right;margin:0 0 6px 8px}
-@media(max-width:690px){.paper .stats{grid-template-columns:1fr 1fr;gap:8px}.paper{font-size:16px}.paper .chart{padding:12px}.paper .row{grid-template-columns:77px 1fr 49px;gap:6px;font-size:13px}.paper .switch button{padding:7px 10px}.paper .links a{padding:12px 16px}.paper h1{--subtitle-size:22.5px}.paper .diagram{padding:0}.paper th,.paper td{padding:9px}}
+@media(max-width:690px){.paper .stats{grid-template-columns:1fr 1fr;gap:8px}.paper{font-size:16px}.paper .chart{padding:12px}.paper .switch button{padding:7px 10px}.paper .links a{padding:12px 16px}.paper h1{--subtitle-size:22.5px}.paper .diagram{padding:0}.paper th,.paper td{padding:9px}}
 </style>
 </head>
 <body>
@@ -167,7 +175,6 @@ A shared token budget can exclude the passage needed to answer a question in one
 <div class="chart">
 <div class="switch" role="group" aria-label="Input token budget"></div>
 <div id="budget-image"></div>
-<div id="bars" aria-live="polite"></div>
 </div>
 <figcaption><strong id="budget-label" aria-live="polite"></strong> Complete passage retention by language for Qwen2.5-3B. Select a token budget to compare. Zero means no passage survived in full, although part of it may have remained.</figcaption>
 </figure>
@@ -228,42 +235,44 @@ document.querySelectorAll('figure .zoom').forEach(link=>{
   img.addEventListener('load',reveal);
   reveal();
 });
-const figures={512:'512.png',1024:'1024.png',2048:'2048.png',4096:'4096.png'};
-const images=new Map();
-let selected;
-function budgetFigure(b){
-  selected=b;
-  const box=q('#budget-image'),bars=q('#bars');
-  box.replaceChildren();
-  bars.hidden=false;
-  const label=b.toLocaleString('en-US')+' tokens';
-  q('#budget-label').textContent=label+'.';
-  const reveal=link=>{
-    if(selected!==b || !link.querySelector('img').naturalWidth)return;
-    box.replaceChildren(link);
-    bars.hidden=true;
-  };
-  if(images.has(b)){reveal(images.get(b));return}
-  const link=document.createElement('a'),image=new Image();
+const budgets=new Map([
+  [512,'No language retained a complete passage.'],
+  [1024,'No language retained a complete passage.'],
+  [2048,'English 55%. All other languages 0%.'],
+  [4096,'English 100%, Urdu 19.2%, Southern Pashto 40.8%. All other languages 0%.']
+]);
+const controls=q('.chart .switch'),box=q('#budget-image');
+const charts=[];
+function show(budget){
+  for(const {n,button,link} of charts){
+    const active=n===budget;
+    button.setAttribute('aria-pressed',String(active));
+    link.style.visibility=active?'visible':'hidden';
+    if(active)q('#budget-label').textContent=button.textContent+' tokens.';
+  }
+}
+for(const [n,summary] of budgets){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=n.toLocaleString('en-US');
+  button.setAttribute('aria-label',button.textContent+' tokens');
+  button.setAttribute('aria-controls','budget-image');
+  button.onclick=()=>show(n);
+  controls.append(button);
+
+  // Load all four PNGs in a single grid cell so switching preserves the chart height.
+  const link=document.createElement('a'),image=new Image(2400,1200);
   link.className='zoom';
-  link.href=figures[b];
+  link.href=n+'.png';
   image.className='diagram';
-  image.alt='Complete passage retention at '+label+'. '+Array.from(bars.children,row=>row.innerText.replace(/\n/g,' ')).join(', ');
+  image.alt='Complete passage retention at '+button.textContent+' tokens. '+summary;
+  image.fetchPriority=n===2048?'high':'auto';
+  image.src=link.href;
   link.append(image);
   enableZoom(link);
-  images.set(b,link);
-  image.onload=()=>reveal(link);
-  image.src=figures[b];
+  box.append(link);
+  charts.push({n,button,link});
 }
-const labels=['English','Bangla','Hindi','Urdu','Nepali','Sinhala','Southern Pashto'];
-function show(b){
-const rates=b===4096?[100,0,0,19.2,0,0,40.8]:[b===2048?55:0,0,0,0,0,0,0];
-q('.switch').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.value===b)));
-q('#bars').innerHTML=labels.map((name,i)=>'<div class="row">'+name+'<span><i style="width:'+rates[i]+'%"></i></span><b>'+rates[i]+'%</b></div>').join('');
-budgetFigure(b);
-}
-for(const n of [512,1024,2048,4096]){
-const x=document.createElement('button');x.textContent=n.toLocaleString('en-US');x.value=n;x.onclick=()=>show(n);q('.switch').append(x)}
 show(2048);
 q('.copy').onclick=async function(){
 try{await navigator.clipboard.writeText(q('#bib').textContent);this.textContent='Copied'}
