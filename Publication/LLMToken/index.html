@@ -156,7 +156,7 @@
 <div><b>431 pairs</b>Matched repair experiment</div>
 </div>
 <h2>Abstract</h2>
-<<p style="text-align: justify;">A shared token budget can exclude the passage needed to answer a question in one language while retaining it in another. Even when the passage survives, surrounding text can make it harder to use. Comparing accuracy on examples that retain or lose the passage confounds evidence availability with differences in language and question difficulty. We track which passages survive prefix truncation in seven languages using aligned Belebele examples. We then test how much accuracy can be recovered without increasing the budget. For each eligible truncated prompt, we insert either the original passage or a length-matched distractor at the same location under a 2,048-token cap. The question, options, and surrounding passage fragments remain fixed. On the same 431 question-language pairs, all four Qwen and Gemma configurations benefit from restoring the passage, with accuracy gains of 16.2--41.5 percentage points over the distractor control. Presenting the passage alone yields a further 4.4--10.7 points. On held-out sources, Qwen 7B benefits from restoration at all three tested positions. In MLQA and TyDi QA, answer-centered windows yield the largest gains when the prefix excludes the annotated span. These comparisons show why multilingual evaluation should measure both which passages reach a model and how accurately it answers when they do.</p>
+<p style="text-align: justify;">A shared token budget can exclude the passage needed to answer a question in one language while retaining it in another. Even when the passage survives, surrounding text can make it harder to use. Comparing accuracy on examples that retain or lose the passage confounds evidence availability with differences in language and question difficulty. We track which passages survive prefix truncation in seven languages using aligned Belebele examples. We then test how much accuracy can be recovered without increasing the budget. For each eligible truncated prompt, we insert either the original passage or a length-matched distractor at the same location under a 2,048-token cap. The question, options, and surrounding passage fragments remain fixed. On the same 431 question-language pairs, all four Qwen and Gemma configurations benefit from restoring the passage, with accuracy gains of 16.2--41.5 percentage points over the distractor control. Presenting the passage alone yields a further 4.4--10.7 points. On held-out sources, Qwen 7B benefits from restoration at all three tested positions. In MLQA and TyDi QA, answer-centered windows yield the largest gains when the prefix excludes the annotated span. These comparisons show why multilingual evaluation should measure both which passages reach a model and how accurately it answers when they do.</p>
 <h2>Method</h2>
 <figure class="method-figure" hidden>
 <a class="zoom" href="method.png" aria-label="Enlarge experimental workflow"><img class="diagram" src="method.png" alt="Seven aligned languages, four input budgets, and a matched comparison of original and distractor passages across Qwen and Gemma models."></a>
@@ -169,7 +169,7 @@
 </ol>
 <h2>Results</h2>
 <h3>How often does the whole passage fit?</h3>
-<<p style="text-align: justify;">At 2,048 tokens, 55% of the English prompts retained the complete passage. None did in the other six languages. Doubling the budget brought English to 100%, but four languages still had no complete passages.</p>
+<p style="text-align: justify;">At 2,048 tokens, 55% of the English prompts retained the complete passage. None did in the other six languages. Doubling the budget brought English to 100%, but four languages still had no complete passages.</p>
 <figure>
 <div class="chart">
 <div class="switch" role="group" aria-label="Input token budget"></div>
@@ -178,7 +178,7 @@
 <figcaption><strong id="budget-label" aria-live="polite"></strong> Complete passage retention by language for Qwen2.5-3B. Select a token budget to compare. Zero means no passage survived in full, although part of it may have remained.</figcaption>
 </figure>
 <h3>How much does restoring the passage help?</h3>
-<<p style="text-align: justify;">Gemma 3 12B answered 34.3% correctly with a distractor and 75.9% after repair. Removing the remaining distractors raised accuracy to 80.7%. The other three models show the same ordering.</p>
+<p style="text-align: justify;">Gemma 3 12B answered 34.3% correctly with a distractor and 75.9% after repair. Removing the remaining distractors raised accuracy to 80.7%. The other three models show the same ordering.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Matched repair results, scroll horizontally for all columns">
 <table aria-label="Accuracy and repair gain at 2,048 tokens">
 <thead><tr><th scope="col">Model</th><th>Prefix</th><th>Placebo</th><th>Repaired</th><th>Relevant only</th><th>Gain (pp) [95% CI]</th></tr></thead>
@@ -190,7 +190,7 @@
 </tbody></table>
 </div>
 <p class="note">Accuracy on 431 question–language pairs from 114 source clusters. Gain is repaired minus placebo accuracy in percentage points, calculated before rounding. Brackets show 95% confidence intervals from a source-cluster bootstrap.</p>
-<<p style="text-align: justify;">At the same token limit, a model may see the entire passage in one language and miss the answer in another. Even after we restored the passage, all four models answered more questions correctly when we removed the surrounding text. Reporting passage retention alongside accuracy helps readers distinguish how often the evidence reached the model from how well the model used it.</p>
+<p style="text-align: justify;">At the same token limit, a model may see the entire passage in one language and miss the answer in another. Even after we restored the passage, all four models answered more questions correctly when we removed the surrounding text. Reporting passage retention alongside accuracy helps readers distinguish how often the evidence reached the model from how well the model used it.</p>
 <h2>BibTeX</h2>
 <div class="cite"><button class="copy" aria-live="polite">Copy</button><pre id="bib">@misc{hossen2026tokens,
   title = {Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual Reading Comprehension},
