@@ -156,7 +156,7 @@
 <div><b>72 settings</b>Family, size, task and language</div>
 </div>
 <h2>Abstract</h2>
-<p>When should a small language model hand a question to a larger one? We test whether a small model’s uncertainty identifies questions that a larger model can correct. Confidence helps on reading comprehension and topic classification, but its value varies on multilingual reasoning. A single ranking across languages also sends very different shares of each language’s questions to the larger model.</p>
+<<p style="text-align: justify;">Small-to-large language model routing can reduce inference cost by escalating difficult inputs while retaining easier ones on a smaller model. Its success, however, depends on identifying examples that benefit from escalation, and the reliability of confidence across multilingual tasks remains unclear. We present a systematic evaluation of confidence-based routing across three model families, four languages, and three task types, covering 72 model, dataset, language, and scale configurations and 42,288 predictions. We compare global confidence routing with random routing, equal-quota confidence routing, and an oracle upper bound. Confidence identifies beneficial escalations on the Belebele reading comprehension and SIB-200 topic classification datasets, with mean correction-detection AUCs of 0.612 and 0.705. At 50% escalation, it improves over random routing by 1.40--4.67 percentage points on Belebele and 2.54--5.63 points on SIB-200. In contrast, the mean AUC on the MMLU-ProX-Lite knowledge and reasoning dataset is only 0.510, and routing provides no consistent improvement over random selection because small models often remain highly confident while incorrect. Global confidence routing also creates language escalation gaps up to 30.33 percentage points, whereas equal-quota routing removes this disparity with little aggregate accuracy cost. These results show that confidence routing is task-dependent and can allocate computation unevenly across languages.</p>
 <h2>Method</h2>
 
 <ol>
@@ -166,7 +166,7 @@
 </ol>
 <h2>Results</h2>
 <h3>When does confidence beat random routing?</h3>
-<p>At a 50% budget, every model family gained accuracy on Belebele and SIB-200. On MMLU-ProX-Lite, only Llama 3.2 showed a clear improvement over random routing. A small model can be confident even on questions the larger model would correct.</p>
+<<p style="text-align: justify;">At a 50% budget, every model family gained accuracy on Belebele and SIB-200. On MMLU-ProX-Lite, only Llama 3.2 showed a clear improvement over random routing. A small model can be confident even on questions the larger model would correct.</p>
 <figure class="result" hidden>
 <a class="zoom" href="result.png" aria-label="Enlarge Accuracy across escalation budgets"><img class="diagram" src="result.png" alt="Accuracy across escalation budgets. Each curve averages accuracy across four languages. The oracle uses observed outcomes to show what an ideal routing decision could achieve."></a>
 <figcaption><strong>Accuracy across escalation budgets.</strong> Each curve averages accuracy across four languages. The oracle uses observed outcomes to show what an ideal routing decision could achieve.</figcaption>
@@ -188,7 +188,7 @@
 </tbody></table>
 </div>
 <div class="note">Accuracy is the four-language average under global confidence routing. The escalation gap is the difference between the highest and lowest language-specific escalation rates, in percentage points (pp).</div>
-<p>On Belebele, Qwen3 gained 4.67 points over random routing, yet the share of questions sent to the larger model differed by 30.33 points across languages. Giving each language an equal quota closed that gap at a cost of 0.69 points in average accuracy. Reporting both measures makes that trade-off visible.</p>
+<p<p style="text-align: justify;">On Belebele, Qwen3 gained 4.67 points over random routing, yet the share of questions sent to the larger model differed by 30.33 points across languages. Giving each language an equal quota closed that gap at a cost of 0.69 points in average accuracy. Reporting both measures makes that trade-off visible.</p>
 <h2>BibTeX</h2>
 <div class="cite"><button class="copy" aria-live="polite">Copy</button><pre id="bib">@misc{hossen2026llmrouter,
   title = {Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages},
