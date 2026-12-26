@@ -156,7 +156,7 @@
 <div><b>2 translators</b>NLLB and M2M100</div>
 </div>
 <h2>Abstract</h2>
-<p>Would a model score as well on a Bangla question translated into English as it does on the benchmark’s published English version? We compare both versions of the same items and change one part of each input at a time. Across three models, the published English scores overstate the accuracy achieved with NLLB translation, especially in reading comprehension.</p>
+<<p style="text-align: justify;">English versions of multilingual benchmarks often yield higher scores, but whether these gains persist when the same inputs are translated into English at test time remains unclear. We investigate this distinction through a component-level evaluation of Bangla--English reading comprehension and natural language inference (NLI). We independently vary the language of passages and question--option pairs in Belebele and premises and hypotheses in IndicXNLI. Across three instruction-tuned model families, we compare released English counterparts with NLLB translations and replicate the comparison using M2M100 on a matched subset. Released English inputs outperform NLLB translations by 30.2--32.0 percentage points on Belebele and 3.9--9.7 points on IndicXNLI. In NLI, replacing only the hypothesis improves accuracy for all three models with released English but only for Llama with NLLB. Replacing only the premise yields lower observed accuracy under both English sources. We also observe positive interactions between NLI components and find that aggregate accuracy gains conceal errors introduced on previously correct examples. A human audit of 57 examples further reveals differences in answer preservation across English sources. These findings demonstrate that released English benchmarks can overestimate the benefits of translate-test and highlight the importance of examining component-level effects and answer preservation in multilingual LLM evaluation.</p>
 <h2>Method</h2>
 <figure class="method-figure" hidden>
 <a class="zoom" href="method.png" aria-label="Enlarge Matched comparisons"><img class="diagram" src="method.png" alt="Matched comparisons. We compare the same examples across language conditions, repeat the translation experiment on a subset with M2M100, and audit whether the answers survive translation."></a>
@@ -169,7 +169,7 @@
 </ol>
 <h2>Results</h2>
 <h3>Does switching to English always help?</h3>
-<p>On Belebele, Qwen3 scored 72.7% in Bangla and 87.4% on the released English questions. Translating both components with NLLB instead lowered its score to 57.2%. The direction of the effect depends on how the English text was obtained.</p>
+<<p style="text-align: justify;">On Belebele, Qwen3 scored 72.7% in Bangla and 87.4% on the released English questions. Translating both components with NLLB instead lowered its score to 57.2%. The direction of the effect depends on how the English text was obtained.</p>
 <figure class="result" hidden>
 <a class="zoom" href="result.png" aria-label="Enlarge Accuracy by component and English source"><img class="diagram" src="result.png" alt="Accuracy by component and English source. The dashed lines mark chance accuracy of 25% on Belebele and 33.3% on IndicXNLI. Compare the two English sources within each model and task."></a>
 <figcaption><strong>Accuracy by component and English source.</strong> The dashed lines mark chance accuracy of 25% on Belebele and 33.3% on IndicXNLI. Compare the two English sources within each model and task.</figcaption>
@@ -188,7 +188,7 @@
 </tbody></table>
 </div>
 <div class="note">Gap is released English accuracy minus NLLB accuracy in percentage points (pp). Both EE conditions use English for both components.</div>
-<p>The gap ranges from 30.2 to 32.0 points for reading comprehension and from 3.9 to 9.7 points for inference. On IndicXNLI, switching just the premise to English lowered observed accuracy under both sources. Evaluating the actual translation pipeline helps reveal which part of an input changes the outcome.</p>
+<<p style="text-align: justify;">The gap ranges from 30.2 to 32.0 points for reading comprehension and from 3.9 to 9.7 points for inference. On IndicXNLI, switching just the premise to English lowered observed accuracy under both sources. Evaluating the actual translation pipeline helps reveal which part of an input changes the outcome.</p>
 <h2>BibTeX</h2>
 <div class="cite"><button class="copy" aria-live="polite">Copy</button><pre id="bib">@misc{hossen2026llmtranslation,
   title = {When Translation Changes What We Measure: Component-Level Diagnostics for Bangla–English LLM Evaluation},
