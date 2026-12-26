@@ -34,8 +34,8 @@
 .paper{--blue:#126ec2;--soft:#f3f7fb;--edge:#dce5ef;--note:#526274;padding:clamp(36px,5vw,70px) 0 60px;font-size:17px;line-height:1.68}
 [data-theme=dark] .paper{--blue:#75baff;--soft:#192634;--edge:#384758;--note:#bacbdb}
 .paper .mast{text-align:center;container-type:inline-size}
-.paper h1{font-size:clamp(30px,4.5vw,51px);line-height:1.13;letter-spacing:-.04em;color:#11151b;margin:0 0 18px;text-wrap:balance}
-.paper h1 span{display:block;color:var(--blue);width:100%;font-size:clamp(23px,2.83cqw,32px);line-height:1.17;letter-spacing:-.025em;margin:9px auto 0;text-wrap:balance}
+.paper h1{--subtitle-size:clamp(23px,2.83cqw,32px);font-size:calc(var(--subtitle-size) + 2px);line-height:1.13;letter-spacing:-.04em;color:#11151b;margin:0 0 18px;text-wrap:balance}
+.paper h1 span{display:block;color:var(--blue);width:100%;font-size:var(--subtitle-size);line-height:1.17;letter-spacing:-.025em;margin:9px auto 0;text-wrap:balance}
 .paper .by{font-size:20px;font-weight:600;color:#000}
 [data-theme=dark] .paper .by{color:var(--heading-color)}
 .paper [hidden]{display:none!important}
@@ -48,6 +48,7 @@
 .paper figure{margin:24px 0}
 .paper .diagram{display:block;width:100%;background:white;padding:6px;border-radius:12px}
 .paper figcaption,.paper .note{font-size:14px;color:var(--note);line-height:1.55;margin:10px auto}
+.paper .mast .zoom{width:70%;margin-inline:auto}
 .paper .mast figcaption{max-width:740px}
 .paper .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 0}
 .paper .stats div{background:var(--soft);border-radius:10px;padding:17px 6px;text-align:center;font-size:14px;line-height:1.4}
@@ -76,7 +77,7 @@
 .paper .cite{padding:18px;border-radius:10px;display:flow-root}
 .paper pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace;color:inherit}
 .paper .copy{float:right;margin:0 0 6px 8px}
-@media(max-width:690px){.paper .stats{grid-template-columns:1fr 1fr;gap:8px}.paper{font-size:16px}.paper .chart{padding:12px}.paper .row{grid-template-columns:77px 1fr 49px;gap:6px;font-size:13px}.paper .switch button{padding:7px 10px}.paper .links a{padding:12px 16px}.paper h1 span{font-size:.75em}.paper .diagram{padding:0}.paper th,.paper td{padding:9px}}
+@media(max-width:690px){.paper .stats{grid-template-columns:1fr 1fr;gap:8px}.paper{font-size:16px}.paper .chart{padding:12px}.paper .row{grid-template-columns:77px 1fr 49px;gap:6px;font-size:13px}.paper .switch button{padding:7px 10px}.paper .links a{padding:12px 16px}.paper h1{--subtitle-size:22.5px}.paper .diagram{padding:0}.paper th,.paper td{padding:9px}}
 </style>
 </head>
 <body>
@@ -183,6 +184,7 @@ A shared token budget can exclude the passage needed to answer a question in one
 </tbody></table>
 </div>
 <p class="note">Accuracy on 431 question–language pairs from 114 source clusters. Gain is repaired minus placebo accuracy in percentage points, calculated before rounding. Brackets show 95% confidence intervals from a source-cluster bootstrap.</p>
+<p>At the same token limit, a model may see the entire passage in one language and miss the answer in another. Even after we restored the passage, all four models answered more questions correctly when we removed the surrounding text. Reporting passage retention alongside accuracy helps readers distinguish how often the evidence reached the model from how well the model used it.</p>
 <h2>BibTeX</h2>
 <div class="cite"><button class="copy" aria-live="polite">Copy</button><pre id="bib">@misc{hossen2026tokens,
   title = {Equal Tokens, Unequal Evidence: Separating Evidence Loss from Evidence Use in Multilingual Reading Comprehension},
@@ -196,7 +198,7 @@ A shared token budget can exclude the passage needed to answer a question in one
 const q=s=>document.querySelector(s),dialog=q('#workflow');
 const subtitle=q('.paper h1 span');
 function fitTitle(){
-  subtitle.style.fontSize='';
+  subtitle.parentElement.style.removeProperty('--subtitle-size');
   if(subtitle.clientWidth<870)return;
   const measure=document.createElement('span');
   measure.style.cssText='display:inline;white-space:nowrap;font:inherit;letter-spacing:inherit';
@@ -204,7 +206,7 @@ function fitTitle(){
   subtitle.replaceChildren(measure);
   const size=parseFloat(getComputedStyle(subtitle).fontSize)*subtitle.clientWidth/measure.getBoundingClientRect().width;
   subtitle.textContent=measure.textContent;
-  if(size>=21)subtitle.style.fontSize=(size*.995)+'px';
+  if(size>=21)subtitle.parentElement.style.setProperty('--subtitle-size',(size*.995)+'px');
 }
 let lastWidth;
 new ResizeObserver(([entry])=>{
@@ -293,5 +295,3 @@ setTimeout(()=>this.textContent='Copy',2000)
 <script src="/assets/js/main.js"></script>
 </body>
 </html>
-
-
