@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <!-- Load saved theme before CSS/page renders -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabbir Hossen</title>
+  <link rel="icon" type="image/png" href="/assets/title.png"/>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=section-spectrum">
+
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X146D2DB7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X146D2DB7B');
+  </script>
+</head>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+
+    <!-- Brand -->
+    <a class="brand" href="/">
+      <img src="/assets/header.PNG" alt="Sabbir Hossen" class="brand-photo">
+      <span>Sabbir Hossen</span>
+    </a>
+
+    <!-- Right side -->
+    <div class="header-right">
+<nav>
+  <a href="/" style="font-size: 16px;">Home</a>
+  <a href="/publications/" style="font-size: 16px;">Publications</a>
+ <!--   <a href="/research" style="font-size: 16px;">Research</a> -->
+  <!-- <a href="/background/" style="font-size: 16px;">Background</a> -->
+  <a href="/highlights/" style="font-size: 16px;">Highlights</a>
+  <a class="current-page" href="/contact/" style="font-size: 16px;">Contact</a>
+  <a href="/cv/" style="font-size: 16px;">CV</a>
+</nav>
+
+
+   <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        onclick="event.stopPropagation(); toggleTheme();"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile Menu -->
+      <button type="button" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+    </div>
+
+  </div>
+</header>
+
+
+
+
+<section class="hero" id="contact-network" style="position:relative;isolation:isolate;background:#04090e">
+  <canvas aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="contact-lettering" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 4 2 0 -1.7"/>
+      </filter>
+    </defs>
+  </svg>
+  <img src="/assets/cover.png" class="hero-cover" style="position:relative;filter:url(#contact-lettering);pointer-events:none"
+       alt="Sabbir Hossen — Natural Language Processing &amp; Computer Vision Researcher">
+  <script>
+    (() => {
+      const banner = document.getElementById('contact-network');
+      const canvas = banner.querySelector('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let width, height, radius, nodes, pointer, frame, last = 0, visible = true;
+
+      function resize() {
+        width = banner.clientWidth;
+        height = banner.clientHeight;
+        const scale = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        radius = Math.min(145, Math.max(65, width / 9));
+        const count = Math.min(140, Math.max(20, Math.round(width * height / (radius * radius) * 4.4)));
+        nodes = Array.from({length: count}, () => ({
+          x: Math.random() * width, y: Math.random() * height,
+          vx: Math.random() * 22 - 11, vy: Math.random() * 22 - 11,
+          size: 0.85 + Math.random() * 1.4, light: Math.random() < 0.36
+        }));
+        pointer = null;
+        draw(0);
+      }
+
+      function link(a, b, alpha, active) {
+        ctx.strokeStyle = active ? 'rgba(54,224,255,' + alpha + ')' : 'rgba(104,196,222,' + alpha + ')';
+        ctx.lineWidth = active ? 1.1 : 0.8;
+        ctx.beginPath();
+        ctx.moveTo(a.px, a.py);
+        ctx.lineTo(b.px, b.py);
+        ctx.stroke();
+      }
+
+      function draw(dt) {
+        ctx.clearRect(0, 0, width, height);
+        if (pointer) {
+          const {px, py} = pointer;
+          const glow = ctx.createRadialGradient(px, py, 0, px, py, radius * 1.35);
+          glow.addColorStop(0, 'rgba(0,198,234,0.14)');
+          glow.addColorStop(1, 'rgba(0,198,234,0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, width, height);
+        }
+        for (const n of nodes) {
+          n.x += n.vx * dt;
+          n.y += n.vy * dt;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+          n.x = Math.max(0, Math.min(width, n.x));
+          n.y = Math.max(0, Math.min(height, n.y));
+          const dx = pointer ? pointer.px - n.x : 0;
+          const dy = pointer ? pointer.py - n.y : 0;
+          n.heat = pointer ? Math.max(0, 1 - Math.hypot(dx, dy) / (radius * 1.45)) : 0;
+          const ease = 1 - Math.exp(-dt * 11);
+          n.px = (n.px ?? n.x) + (n.x + dx * n.heat * 0.65 - (n.px ?? n.x)) * ease;
+          n.py = (n.py ?? n.y) + (n.y + dy * n.heat * 0.65 - (n.py ?? n.y)) * ease;
+        }
+        nodes.forEach((a, i) => {
+          for (let j = 0; j < i; j++) {
+            const b = nodes[j];
+            const d = Math.hypot(a.px - b.px, a.py - b.py);
+            if (d < radius) link(a, b, (1 - d / radius) * (0.38 + a.heat * 0.3), false);
+          }
+          if (a.heat) link(a, pointer, a.heat * 0.95, true);
+        });
+        for (const n of nodes) {
+          ctx.fillStyle = n.light ? '#daf7ff' : '#48daef';
+          ctx.globalAlpha = 0.64 + n.heat * 0.36;
+          ctx.shadowColor = '#00dfff';
+          ctx.shadowBlur = n.heat * 12;
+          ctx.beginPath();
+          ctx.arc(n.px, n.py, n.size + n.heat * 1.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+      }
+
+      function tick(now) {
+        if (now - last >= 30) {
+          draw(Math.min(0.06, (now - last) / 1000));
+          last = now;
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      function sync() {
+        cancelAnimationFrame(frame);
+        pointer = null;
+        if (visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(tick);
+        else draw(0);
+      }
+      banner.addEventListener('pointermove', e => {
+        if (reduced.matches) return;
+        const box = banner.getBoundingClientRect();
+        pointer = {px: e.clientX - box.left, py: e.clientY - box.top};
+      });
+      for (const name of ['pointerleave', 'pointercancel', 'pointerup']) {
+        banner.addEventListener(name, () => { pointer = null; });
+      }
+      resize();
+      new ResizeObserver(resize).observe(banner);
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(banner);
+      reduced.addEventListener('change', sync);
+      document.addEventListener('visibilitychange', sync);
+    })();
+  </script>
+</section>
+    
+
+
+
+<main class="container page">
+
+
+
+ <h1 style="font-size: 1.4rem; margin-bottom: 5px;"><span class="heading-spectrum"><i class="fas fa-envelope"></i> Get in Touch</span></h1>
+
+<div class="contact-content">
+
+    <p class="contact-intro">
+        <b>
+            Please fill out the form with your query, and I will get back to you.
+            You may also reach me directly at:
+            <a href="mailto:sabbir.hossen@bu.edu.bd">sabbir.hossen@bu.edu.bd</a>
+        </b>
+    </p>
+
+    <form
+        id="contactForm"
+        action="https://formsubmit.co/arefinmusabbir2@gmail.com"
+        method="POST"
+    >
+
+        <div class="contact-field">
+            <label for="name">Full Name</label>
+            <input
+                id="name"
+                class="contact-input"
+                name="name"
+                type="text"
+                placeholder="Enter your name..."
+                minlength="2"
+                required
+            />
+        </div>
+
+        <div class="contact-field">
+            <label for="email">Email Address</label>
+            <input
+                id="email"
+                class="contact-input"
+                name="email"
+                type="email"
+                placeholder="name@example.com"
+                required
+            />
+        </div>
+
+        <div class="contact-field">
+            <label for="phone">Phone Number</label>
+            <input
+                id="phone"
+                class="contact-input"
+                name="phone"
+                type="tel"
+                placeholder="+880 1XXXXXXXXX"
+                pattern="[+]?[0-9 ()-]{7,20}"
+                title="Please enter a valid phone number."
+                required
+            />
+        </div>
+
+        <div class="contact-field">
+            <label for="message">Message</label>
+            <textarea
+                id="message"
+                class="contact-input contact-message"
+                name="message"
+                placeholder="Enter your message here..."
+                minlength="10"
+                required
+            ></textarea>
+        </div>
+
+        <!-- FormSubmit settings -->
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_subject" value="New Contact Form Message">
+
+        <div class="contact-submit">
+            <button type="submit" id="submitButton">
+                Send Message
+            </button>
+        </div>
+
+        <!-- Success / Error message -->
+        <div
+            id="formMessage"
+            style="
+                display: none;
+                margin-top: 15px;
+                padding: 12px 15px;
+                border-radius: 6px;
+                font-size: 14px;
+            "
+        ></div>
+
+    </form>
+
+</div>
+
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const form = this;
+    const button = document.getElementById("submitButton");
+    const messageBox = document.getElementById("formMessage");
+
+    // Let browser perform its normal HTML validation first
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const email = document.getElementById("email").value.trim();
+
+    // Additional email validation
+const emailPattern =
+    /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+$/;
+
+if (!emailPattern.test(email)) {
+    messageBox.style.display = "block";
+    messageBox.style.background = "#f8d7da";
+    messageBox.style.color = "#842029";
+    messageBox.textContent = "Please enter a valid email address.";
+    document.getElementById("email").focus();
+    return;
+}
+
+const domain = email.split("@")[1].toLowerCase();
+
+// Common invalid/fake domains
+const blockedDomains = [
+    "gami.com",
+    "gmai.com",
+    "gmial.com",
+    "gmail.co",
+    "gmail.cm",
+    "yahooo.com",
+    "yaho.com",
+    "outlok.com",
+    "outlook.co"
+];
+
+if (blockedDomains.includes(domain)) {
+    messageBox.style.display = "block";
+    messageBox.style.background = "#f8d7da";
+    messageBox.style.color = "#842029";
+    messageBox.textContent = "Please enter a valid email address.";
+    document.getElementById("email").focus();
+    return;
+}
+
+    // Disable button while submitting
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    messageBox.style.display = "none";
+
+    try {
+
+        const formData = new FormData(form);
+
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.ok) {
+
+            // Success message
+            messageBox.style.display = "block";
+            messageBox.style.background = "#d1e7dd";
+            messageBox.style.color = "#0f5132";
+            messageBox.textContent =
+                "✓ Message sent successfully! Thank you for getting in touch.";
+
+            // Clear the form
+            form.reset();
+
+        } else {
+
+            throw new Error("Form submission failed.");
+
+        }
+
+    } catch (error) {
+
+        messageBox.style.display = "block";
+        messageBox.style.background = "#f8d7da";
+        messageBox.style.color = "#842029";
+        messageBox.textContent =
+            "Sorry, something went wrong. Please try again or email me directly.";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Send Message";
+
+    }
+
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            
+            <div class="footer-copyright">
+               Copyright &copy; Sabbir Hossen 2026 &middot; 
+            </div>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/#news">News</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/contact/">Contact</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

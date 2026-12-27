@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <!-- Load saved theme before CSS/page renders -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>How Much Can We Compress Small LLMs? Quantization Trade-offs for Low-Resource Bangla Language Understanding | Sabbir Hossen</title>
+  <link rel="icon" type="image/png" href="/assets/title.png"/>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=section-spectrum">
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X146D2DB7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X146D2DB7B');
+  </script>
+<style>
+.paper{--blue:#126ec2;--soft:#f3f7fb;--edge:#dce5ef;--note:#526274;padding:clamp(36px,5vw,70px) 0 60px;font-size:17px;line-height:1.68}
+[data-theme=dark] .paper{--blue:#75baff;--soft:#192634;--edge:#384758;--note:#bacbdb}
+.paper .mast{text-align:center;container-type:inline-size}
+.paper h1{--subtitle-size:clamp(23px,2.83cqw,32px);font-size:calc(var(--subtitle-size) + 2px);line-height:1.13;letter-spacing:-.04em;color:#11151b;margin:0 0 18px;text-wrap:balance}
+.paper h1 span{display:block;color:var(--blue);width:100%;font-size:var(--subtitle-size);line-height:1.17;letter-spacing:-.025em;margin:9px auto 0;text-wrap:balance}
+.paper .by{font-size:20px;font-weight:600;color:#000}
+[data-theme=dark] .paper .by{color:var(--heading-color)}
+.paper [hidden]{display:none!important}
+.paper .zoom{display:block;cursor:zoom-in}
+.paper .method-figure figcaption{text-align:center}
+.paper .uni{font-size:15px;color:var(--note)}
+.paper .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 32px}
+.paper .links a,.paper button{display:inline-flex;align-items:center;gap:9px;background:#202329;color:white;border-radius:30px;border:1px solid #626c78;font:600 15px Arial;padding:12px 21px;text-decoration:none;cursor:pointer}
+.paper .links a:hover,.paper button:hover{background:#1067b3;border-color:#1067b3}
+.paper figure{margin:24px 0}
+.paper .diagram{display:block;width:100%;background:white;padding:6px;border-radius:12px}
+.paper figcaption,.paper .note{font-size:14px;color:var(--note);line-height:1.55;margin:10px auto}
+.paper .mast .zoom{width:70%;margin-inline:auto}
+.paper .mast figcaption{max-width:740px}
+.paper .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 0}
+.paper .stats div{background:#04090e;color:#f4fbff;overflow:hidden;text-shadow:0 1px 4px #04090e,0 0 7px #04090e;border-radius:10px;padding:17px 6px;text-align:center;font-size:14px;line-height:1.4}
+.paper .stats canvas{opacity:.75}
+.paper .stats b{color:#66e4ff;display:block;font-size:clamp(19px,2vw,24px);margin-bottom:5px}
+.paper h2{font-size:26px;line-height:1.3;margin:42px 0 16px;border-bottom:1px solid var(--edge);padding-bottom:9px;letter-spacing:-.025em}
+.paper h3{font-size:20px;line-height:1.35;margin:24px 0 8px}
+.paper p,.paper li,.paper .note{text-align:justify}
+.paper p{margin:10px 0 16px}
+.paper ol{padding-left:24px}
+.paper li{padding-left:5px;margin-bottom:12px}
+.paper li::marker{font-weight:bold;color:var(--blue)}
+.paper .chart{background:var(--soft);padding:20px;border-radius:12px;font-size:15px}
+.paper .switch{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.paper .switch button{justify-content:center;gap:7px;font-size:14px;padding:8px 13px;color:var(--blue);background:white;border-color:#86b6e1;box-shadow:0 2px 3px #0a44761c;transition:background-color .15s,box-shadow .15s}
+[data-theme=dark] .paper .switch button{background:#22384e;border-color:#5688b6}
+.paper .switch button::before{content:"";width:12px;height:12px;box-sizing:border-box;border:1.5px solid currentColor;border-radius:50%}
+.paper .switch button:hover{border-color:var(--blue);box-shadow:0 0 0 2px #419eff38}
+.paper .switch button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.paper .chart .switch button[aria-pressed=true]{background:linear-gradient(135deg,#1673c6,#084c99);border-color:#09589f;color:white;box-shadow:0 3px 7px #125fa63d}
+.paper .switch button[aria-pressed=true]::before{background:radial-gradient(circle,white 42%,transparent 45%)}
+.paper #budget-image{display:grid}
+.paper #budget-image>*{grid-area:1/1;min-width:0}
+.paper #budget-image img{height:auto}
+@media(max-width:520px){.paper .switch{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.paper .chart .switch button{padding:10px 0;gap:4px}}
+@media(max-width:360px){.paper .switch{grid-template-columns:repeat(2,1fr)}}
+.paper .copy{font-size:14px;padding:8px 13px;background:transparent;color:inherit;border:1px solid var(--edge)}
+.paper .copy:hover{background:#1266ae;border-color:#1266ae;color:white}
+.paper .scroll{overflow:auto;border:1px solid var(--edge);border-radius:10px}
+.paper table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper th,.paper td{text-align:right;padding:12px;border-bottom:1px solid var(--edge)}
+.paper tr:last-child td,.paper tbody tr:last-child th{border-bottom:none}
+.paper th:first-child{text-align:left}
+.paper thead,.paper .cite{background:var(--soft)}
+.paper td:last-child{color:var(--blue);font-weight:bold}
+.paper .cite{padding:18px;border-radius:10px;display:flow-root}
+.paper pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace;color:inherit}
+.paper .copy{float:right;margin:0 0 6px 8px}
+@media(max-width:690px){.paper .stats{grid-template-columns:1fr 1fr;gap:8px}.paper{font-size:16px}.paper .chart{padding:12px}.paper .switch button{padding:7px 10px}.paper .links a{padding:12px 16px}.paper h1{--subtitle-size:22.5px}.paper .diagram{padding:0}.paper th,.paper td{padding:9px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+
+    <!-- Brand -->
+    <a class="brand" href="/">
+      <img src="/assets/header.PNG" alt="Sabbir Hossen" class="brand-photo">
+      <span>Sabbir Hossen</span>
+    </a>
+
+    <!-- Right side -->
+    <div class="header-right">
+<nav>
+  <a href="/" style="font-size: 16px;">Home</a>
+  <a class="current-page" href="/publications/" style="font-size: 16px;">Publications</a>
+  <!--   <a href="/research" style="font-size: 16px;">Research</a> -->
+  <!-- <a href="/background/" style="font-size: 16px;">Background</a> -->
+  <a href="/highlights/" style="font-size: 16px;">Highlights</a>
+  <a href="/contact/" style="font-size: 16px;">Contact</a>
+  <a href="/cv/" style="font-size: 16px;">CV</a>
+</nav>
+
+ <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        onclick="event.stopPropagation(); toggleTheme();"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile Menu -->
+      <button type="button" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+    </div>
+
+  </div>
+</header>
+
+
+
+
+<main class="container page paper">
+<div class="mast">
+<h1>How Much Can We Compress Small LLMs?<span>Quantization Trade-offs for Low-Resource Bangla Language Understanding</span></h1>
+<div class="by">Md. Sabbir Hossen et al.</div>
+<div class="uni">Bangladesh University</div>
+<div class="links">
+<a href="https://drive.google.com/file/d/1laE3q8E_lUiCLTE2EawLII6p7ZH7VogC/view?usp=drive_link" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>View PDF</a>
+<a href="https://github.com/sabbir5622r/bangla-llm-compression" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
+</div>
+
+</div>
+<dialog id="workflow" style="width:96vw;padding:10px;border:0;border-radius:14px;background:white"><form method="dialog" style="text-align:right;margin:0"><button>Close</button></form><div style="overflow:auto"><img alt="Enlarged experimental workflow" style="display:block;width:100%;min-width:1000px"></div></dialog>
+<div class="stats" data-network>
+<div><b>3 sizes</b>0.5B, 1.5B and 3B parameters</div>
+<div><b>3 precisions</b>FP16, INT8 and 4-bit NF4</div>
+<div><b>3 tasks</b>Stance, inference and fake news</div>
+<div><b>2 families</b>Qwen2.5 and Falcon3</div>
+</div>
+<h2><span class="heading-spectrum">Abstract</span></h2>
+<p style="text-align: justify;">Large language models (LLMs) offer strong multilingual capabilities, but their memory requirements hinder deployment in resource-constrained settings, particularly for low-resource languages. Although post-training quantization can reduce these requirements, its effects on low-resource language understanding remain insufficiently characterized. We present a controlled study of model capacity and quantization for Bangla language understanding using Qwen2.5 models at 0.5B, 1.5B, and 3B parameters under FP16, INT8, and 4-bit NormalFloat (NF4) across stance classification, natural language inference, and fake-news classification, with Falcon3-3B providing cross-family validation. Qwen2.5-3B FP16 achieves Macro-F1 scores of 0.435, 0.728, and 0.664 across the three tasks, while the 0.5B model exhibits class collapse even before quantization. INT8 retains 96.2–99.9% of Qwen2.5-3B performance, whereas NF4 retention ranges from 77.3–91.3%. On an NVIDIA Tesla T4, INT8 and NF4 reduce the Qwen2.5-3B footprint by 45.0% and 67.4%, respectively, but neither improves inference speed. These findings show that effective LLM compression for low-resource languages requires jointly considering model capacity, task sensitivity, memory efficiency, and deployment hardware.</p>
+<h2><span class="heading-spectrum">Method</span></h2>
+
+<ol>
+<li><strong>Separate size from precision.</strong> We evaluate three Qwen2.5 sizes at full 16-bit floating-point precision (FP16), 8-bit integer precision (INT8) and 4-bit NormalFloat (NF4). Falcon3-3B provides a second model family at the same parameter count.</li>
+<li><strong>Evaluate three Bangla tasks.</strong> We measure stance classification, natural language inference and fake-news classification with Macro-F1, which gives each class equal weight. We inspect predicted labels to detect models that repeatedly choose the same class.</li>
+<li><strong>Measure deployment costs.</strong> On an NVIDIA Tesla T4, we compare model footprint, latency and throughput. Each quantized model is compared with its own FP16 baseline.</li>
+</ol>
+<h2><span class="heading-spectrum">Results</span></h2>
+<h3><span class="heading-spectrum">How much performance survives compression?</span></h3>
+<p>For Qwen2.5-3B, INT8 changed stance Macro-F1 by just 0.001. The larger loss came with 4-bit NF4 on natural language inference, where the score fell from 0.728 to 0.563.</p>
+<figure class="result" hidden>
+<a class="zoom" href="result.png" aria-label="Enlarge Model size and precision across tasks"><img class="diagram" src="result.png" alt="Model size and precision across tasks. Each task compares FP16, INT8 and NF4 at three Qwen2.5 sizes. The 0.5B model already tends to predict a single class before quantization."></a>
+<figcaption><strong>Model size and precision across tasks.</strong> Each task compares FP16, INT8 and NF4 at three Qwen2.5 sizes. The 0.5B model already tends to predict a single class before quantization.</figcaption>
+</figure>
+<h3><span class="heading-spectrum">How does Qwen2.5-3B perform on each task?</span></h3>
+<div class="scroll" tabindex="0" role="region" aria-label="How does Qwen2.5-3B perform on each task?">
+<table aria-label="How does Qwen2.5-3B perform on each task?">
+<thead><tr><th scope="col">Task</th><th scope="col">FP16</th><th scope="col">INT8</th><th scope="col">4-bit NF4</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stance classification</th><td>0.435</td><td>0.434</td><td>0.397</td></tr>
+<tr><th scope="row">Natural language inference</th><td>0.728</td><td>0.700</td><td>0.563</td></tr>
+<tr><th scope="row">Fake-news classification</th><td>0.664</td><td>0.639</td><td>0.592</td></tr>
+</tbody></table>
+</div>
+<div class="note">Values are Macro-F1 scores on a scale from 0 to 1. Higher scores indicate better performance.</div>
+<p style="text-align: justify;">NF4 reduced the model footprint by 67.4%, but the share of baseline performance it preserved varied from 77.3% to 91.3% across tasks. INT8 preserved more of the baseline on all three. A deployment decision also needs a speed measurement on the intended hardware, since memory savings alone did not predict faster inference on the T4.</p>
+<h2><span class="heading-spectrum">BibTeX</span></h2>
+<div class="cite"><button class="copy" aria-live="polite">Copy</button><pre id="bib">@misc{hossen2026llmcompression,
+  title = {How Much Can We Compress Small LLMs? Quantization Trade-offs for Low-Resource Bangla Language Understanding},
+  author = {Hossen, Md Sabbir and Rahman, Anichur and Shaha, Pabon and Sung, Andrew H. and Rana, Md Shohel},
+  year = {2026},
+  url = {https://www.sabbir-hossen.com/Publication/LLMCompression}
+}</pre></div>
+</main>
+<script>
+(()=>{
+const q=s=>document.querySelector(s),dialog=q('#workflow');
+const subtitle=q('.paper h1 span');
+function fitTitle(){
+  subtitle.parentElement.style.removeProperty('--subtitle-size');
+  if(subtitle.clientWidth<870)return;
+  const measure=document.createElement('span');
+  measure.style.cssText='display:inline;white-space:nowrap;font:inherit;letter-spacing:inherit';
+  measure.textContent=subtitle.textContent;
+  subtitle.replaceChildren(measure);
+  const size=parseFloat(getComputedStyle(subtitle).fontSize)*subtitle.clientWidth/measure.getBoundingClientRect().width;
+  subtitle.textContent=measure.textContent;
+  if(size>=21)subtitle.parentElement.style.setProperty('--subtitle-size',(size*.995)+'px');
+}
+let lastWidth;
+new ResizeObserver(([entry])=>{
+  if(lastWidth!==entry.contentRect.width){lastWidth=entry.contentRect.width;fitTitle()}
+}).observe(q('.paper h1'));
+function enableZoom(link){
+  const img=link.querySelector('img');
+  link.onclick=e=>{
+    e.preventDefault();
+    const large=dialog.querySelector('img');
+    large.src=img.src;
+    large.alt=img.alt;
+    dialog.showModal();
+  };
+}
+document.querySelectorAll('figure .zoom').forEach(link=>{
+  const img=link.querySelector('img');
+  const reveal=()=>{if(img.naturalWidth){link.closest('figure').hidden=false;enableZoom(link)}};
+  img.addEventListener('load',reveal);
+  reveal();
+});
+q('.copy').onclick=async function(){
+try{await navigator.clipboard.writeText(q('#bib').textContent);this.textContent='Copied'}
+catch{const range=document.createRange();range.selectNodeContents(q('#bib'));const s=getSelection();s.removeAllRanges();s.addRange(range);this.textContent='Selected'}
+setTimeout(()=>this.textContent='Copy',2000)
+};
+})();
+</script>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            
+            <div class="footer-copyright">
+               Copyright &copy; Sabbir Hossen 2026 &middot; 
+            </div>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/#news">News</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/contact/">Contact</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js?v=paper-cards"></script>
+</body>
+</html>
+

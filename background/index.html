@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <!-- Load saved theme before CSS/page renders -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabbir Hossen</title>
+  <link rel="icon" type="image/png" href="/assets/title.png"/>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=section-spectrum">
+    <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X146D2DB7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-X146D2DB7B');
+  </script>
+</head>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+
+    <!-- Brand -->
+    <a class="brand" href="/">
+      <img src="/assets/header.PNG" alt="Sabbir Hossen" class="brand-photo">
+      <span>Sabbir Hossen</span>
+    </a>
+
+    <!-- Right side -->
+    <div class="header-right">
+
+<nav>
+  <a href="/" style="font-size: 16px;">Home</a>
+  <a href="/publications/" style="font-size: 16px;">Publications</a>
+   <!--   <a href="/research" style="font-size: 16px;">Research</a> -->
+  <!-- <a class="current-page" href="/background/" style="font-size: 16px;">Background</a> -->
+  <a href="/highlights/" style="font-size: 16px;">Highlights</a>
+  <a href="/contact/" style="font-size: 16px;">Contact</a>
+  <a href="/cv/" style="font-size: 16px;">CV</a>
+</nav>
+
+ <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        onclick="event.stopPropagation(); toggleTheme();"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <i class="fas fa-moon" id="theme-icon" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile Menu -->
+      <button type="button" class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+    </div>
+
+  </div>
+</header>
+
+
+
+<section class="hero">
+  <img
+    src="/assets/cover.png"
+    alt="Sabbir Hossen Research"
+    class="hero-cover">
+</section>
+    
+
+<main class="container page">
+
+<h1 style="font-size: 1.4rem; margin-bottom: 5px;"><span class="heading-spectrum"><i class="fas fa-graduation-cap"></i> Education</span></h1>
+
+<div class="timeline-item">
+    <div class="date">Jan 2020 – Jan 2024</div>
+    <div>
+        <h2>Bangladesh University</h2>
+        <p><strong>B.Sc. in Computer Science and Engineering</strong><br>
+        Mohammadpur, Dhaka-1207, Bangladesh</p>
+        <p><strong>CGPA:</strong> 3.66/4.00</p>
+        <p><strong>Thesis:</strong> A Sophisticated Feature Vectorization-Based Stacked Machine Learning Approach for Fake News Detection in Bangla and English.</p>
+    </div>
+</div>
+
+<h1 style="font-size: 1.4rem; margin-bottom: 5px;"><span class="heading-spectrum"><i class="fas fa-briefcase"></i> Experience</span></h1>
+
+<div class="timeline-item">
+    <div class="date">Sep 2024 – Present</div>
+    <div>
+        <h2>National Institute of Textile Engineering and Research</h2>
+        <p><strong>Research Assistant</strong></p>
+        <ul class="experience-list" style="text-align: justify;">
+            <li>
+                <strong>Cross-Lingual Visual Reasoning in VLMs:</strong>
+                Developing a multilingual visual reasoning benchmark and intervention-based evaluation
+                to assess visual grounding across multilingual and code-switched settings.
+            </li>
+            <li>
+                <strong>Low-Resource LLM Adaptation:</strong>
+                Adapting small multilingual LLMs to Bangla while measuring target-language gains
+                and retention of multilingual capabilities across languages and tasks.
+            </li>
+            <li>
+                <strong>Small-to-Large LLM Routing:</strong>
+                Developed a routing framework showing that confidence becomes nearly uninformative
+                for reasoning (AUC 0.510) and allocates large-model access unevenly across languages.
+            </li>
+            <li>
+                <strong>Quantization of Small LLMs for Bangla:</strong>
+                Benchmarked 0.5B–3B architectures across FP16, INT8, and 4-bit precision;
+                showed that INT8 retains 97.4% of mean FP16 performance at 3B while reducing
+                memory by 45.0%, whereas 4-bit quantization saves 67.4% with larger
+                task-dependent degradation.
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="timeline-item">
+    <div class="date">May 2023 – Jul 2024</div>
+    <div>
+        <h2>Bangladesh University</h2>
+        <p><strong>Research Assistant</strong></p>
+       <ul class="experience-list" style="text-align: justify;">
+            <li>
+                <strong>Multilingual Fake-News Detection:</strong>
+                Led the development of a stacked machine-learning framework for Bangla
+                and English fake-news detection, resulting in a first-author publication
+                in a Q1 journal.
+            </li>
+            <li>
+                <strong>Dataset Development and NLP Modeling:</strong>
+                Collected and curated datasets and developed Transformer-based models
+                for machine-generated text detection and sentiment analysis,
+                resulting in multiple publications.
+            </li>
+            <li>
+                <strong>Research Leadership and Corresponding Authorship:</strong>
+                Conducted literature reviews, prepared manuscripts, and coordinated
+                coauthors, reviewer responses, and revisions across multiple research papers.
+            </li>
+            <li>
+                <strong>Research Mentoring:</strong>
+                Mentored three undergraduate research groups on medical imaging and
+                agricultural computer vision, guiding experimental design, model
+                evaluation, and manuscript preparation.
+            </li>
+        </ul>
+    </div>
+</div>
+
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            
+            <div class="footer-copyright">
+               Copyright &copy; Sabbir Hossen 2026 &middot; 
+            </div>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/#news">News</a>
+                <span class="mx-1">&middot;</span>
+                <a href="/contact/">Contact</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
